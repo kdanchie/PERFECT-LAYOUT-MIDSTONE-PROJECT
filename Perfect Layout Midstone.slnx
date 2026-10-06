@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RaylibVS_Starter.vcxproj" Id="a2c2ecca-e926-40d7-b3a9-72705428c79c" />
+</Solution>
