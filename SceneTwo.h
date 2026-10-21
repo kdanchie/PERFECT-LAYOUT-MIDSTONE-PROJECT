@@ -1,39 +1,65 @@
 #pragma once
 #include "Scene.h"
+#include "Furniture.h"
 
 class SceneTwo : public Scene {
-	//PUT VARIABLES HERE, OUTSIDE OF ANY SCOPE (refer to SceneOne for any examples)
+
+	Furniture tempFurniture;
+	
 
 public:
-	SceneTwo() = default; // PUT INITALIZERS INSIDE THIS CONSTRUCTOR 
+	SceneTwo() {
+		
+		tempFurniture.object = { 400, 300, 100, 60 };
+		tempFurniture.rotationAngle = 0.0f;
+
+	} 
 	~SceneTwo() = default;
 
 	std::string_view get_name() const override { return "Scene Two"; }
 
-	void resize(int width, int height) override {}//you can use this if you wanna resize the window i think but you can probably just ignore it
+	void resize(int width, int height) override {}//Mudar o tamanho da janela
 	void update(float time, float dt) override {
-	//PUT ALL UPDATE CODE HERE
-	//movements, checks, etc. this is runnign every tick so this is where the actual stuff happens (eg. physics)
-	//in scene 1 you can see i put the code for the box following the mouse here
-	
-	
+		
+		//rotaicionar sentido horário
+		if (IsKeyPressed(KEY_P))
+		{
+			tempFurniture.rotationAngle += 45;
+
+			if (tempFurniture.rotationAngle >= 360)
+				tempFurniture.rotationAngle = 0;
+		}
+		//rotaicionar sentido anti-horário
+		if (IsKeyPressed(KEY_O))
+		{
+			tempFurniture.rotationAngle -= 45;
+
+			if (tempFurniture.rotationAngle < 0)
+				tempFurniture.rotationAngle = 315;
+		}
+		
 	
 	
 	
 	}
 	void render() override
 	{
-		//INSERT RENDER CODE HERE. 
-		//you can delete these 2 lines and put whatever you need in here, again refer to SceneOne for an example
-		ClearBackground(DARKGRAY);
-		DrawText(get_name().data(), 10, 10, 20, WHITE);
-		DrawText("Welcome to Perfect Layout!", 250, 200, 20, WHITE);
+		//Fundo da cena
+		ClearBackground(DARKBROWN);
+		DrawText(get_name().data(), 10, 10, 20, BLACK);
+		DrawText("Welcome to Perfect Layout :)", 250, 200, 20, BLACK);
 
+		// Sofa improvisado
+		DrawRectanglePro(tempFurniture.object,{ tempFurniture.object.width / 2.0f, tempFurniture.object.height / 2.0f },tempFurniture.rotationAngle,LIGHTGRAY);
+
+		// Texto de rotação
+		DrawText( TextFormat("Rotation: %d degrees", tempFurniture.rotationAngle), 460, 290, 20, LIGHTGRAY);
 	}
 };
 
 
-//dont worry about this i dont really know what it does exactly but juriel had it in here to manage stuff? or something idk
+
+//codigo fodase
 struct SceneTwoFactory : public SceneFactory
 {
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneTwo>(); }
