@@ -1,6 +1,7 @@
 #pragma once
 #include "Scene.h"
 #include "Furniture.h"
+#include "Collision.h"
 
 class SceneOne : public Scene{
 
@@ -9,6 +10,8 @@ public:
 	Rectangle boxA, boxB, hitboxB;
 	int screenUpperLimit = 40;
 	bool collision = false;
+	Furniture newBox = Furniture(1, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture staticBox = Furniture(2, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 
 	SceneOne() {
 		boxA = { 10, GetScreenHeight() / 2.0f - 50, 200, 100 };
@@ -23,29 +26,16 @@ public:
 	void update(float time, float dt) override {
 
 
-		boxB.x = GetMouseX() - boxB.width / 2;
-		boxB.y = GetMouseY() - boxB.height / 2;
-		hitboxB.x = GetMouseX() - hitboxB.width / 2;
-		hitboxB.y = GetMouseY() - hitboxB.height / 2;
+		newBox.object.x = GetMouseX() - newBox.object.width / 2;
+		newBox.object.y = GetMouseY() - newBox.object.height / 2;
+		newBox.hitbox.x = GetMouseX() - newBox.hitbox.width / 2;
+		newBox.hitbox.y = GetMouseY() - newBox.hitbox.height / 2;
 
-		// Make sure Box B does not go out of move area limits
-		if ((boxB.x + boxB.width) >= GetScreenWidth()) boxB.x = GetScreenWidth() - boxB.width;
-		else if (boxB.x <= 0) boxB.x = 0;
+		newBox.ScreenLimit(screenUpperLimit);
+		staticBox.ScreenLimit(screenUpperLimit);
 
-		if ((boxB.y + boxB.height) >= GetScreenHeight()) boxB.y = GetScreenHeight() - boxB.height;
-		else if (boxB.y <= screenUpperLimit) boxB.y = (float)screenUpperLimit;
-
-		//same for the hitbox
-		if ((hitboxB.x + hitboxB.width) >= GetScreenWidth()) hitboxB.x = GetScreenWidth() - hitboxB.width;
-		else if (hitboxB.x <= 0) hitboxB.x = 0;
-
-		if ((hitboxB.y + hitboxB.height) >= GetScreenHeight()) hitboxB.y = GetScreenHeight() - hitboxB.height;
-		else if (hitboxB.y <= screenUpperLimit) hitboxB.y = (float)screenUpperLimit;
-
-		collision = CheckCollisionRecs(boxA, hitboxB);
-	
-	
-	
+		COLLISION::info(newBox, staticBox, screenUpperLimit);
+		
 	}
 	void render() override
 	{
@@ -53,16 +43,18 @@ public:
 
 
 		DrawText("Welcome to Perfect Layout!", 200, 200, 20, LIGHTGRAY);
-		DrawRectangleRec(boxA, GOLD);
-		DrawRectangleRec(boxB, BLUE);
-		DrawRectangleLinesEx(hitboxB, 1, BLUE);
+		DrawRectangleRec(staticBox.object, GOLD);
+		DrawRectangleLinesEx(staticBox.hitbox, 1, GOLD);
 
-		if (collision)
-		{
+		DrawRectangleRec(newBox.object, BLUE);
+		DrawRectangleLinesEx(newBox.hitbox, 1, BLUE);
 
-			// Draw collision message
-			DrawText("COLLISION!", GetScreenWidth() / 2 - MeasureText("COLLISION!", 20) / 2, screenUpperLimit / 2 - 10, 20, BLACK);
-		}
+		//if (collision)
+		//{
+
+		//	// Draw collision message
+		//	DrawText("COLLISION!", GetScreenWidth() / 2 - MeasureText("COLLISION!", 20) / 2, screenUpperLimit / 2 - 10, 20, BLACK);
+		//}
 	}
 };
 
