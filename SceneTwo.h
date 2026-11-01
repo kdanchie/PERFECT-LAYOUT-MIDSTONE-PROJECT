@@ -11,17 +11,17 @@ public:
 	SceneTwo() {
 		
 		tempFurniture.object = { 400, 300, 100, 60 };
-		tempFurniture.rotationAngle = 0.0f;
+		tempFurniture.rotationAngle = 0.0;
 
 	} 
 	~SceneTwo() = default;
 
 	std::string_view get_name() const override { return "Scene Two"; }
 
-	void resize(int width, int height) override {}//Mudar o tamanho da janela
+	void resize(int width, int height) override {}// Change the window size
 	void update(float time, float dt) override {
 		
-		//rotaicionar sentido horário
+		//rotate clockwise
 		if (IsKeyPressed(KEY_P))
 		{
 			tempFurniture.rotationAngle += 45;
@@ -29,7 +29,7 @@ public:
 			if (tempFurniture.rotationAngle >= 360)
 				tempFurniture.rotationAngle = 0;
 		}
-		//rotaicionar sentido anti-horário
+		//rotate counterclockwise
 		if (IsKeyPressed(KEY_O))
 		{
 			tempFurniture.rotationAngle -= 45;
@@ -44,22 +44,22 @@ public:
 	}
 	void render() override
 	{
-		//Fundo da cena
+		//Background of the scene
 		ClearBackground(DARKBROWN);
 		DrawText(get_name().data(), 10, 10, 20, BLACK);
 		DrawText("Welcome to Perfect Layout :)", 250, 200, 20, BLACK);
 
-		// Sofa improvisado
+		//temporary furniture
 		DrawRectanglePro(tempFurniture.object,{ tempFurniture.object.width / 2.0f, tempFurniture.object.height / 2.0f },tempFurniture.rotationAngle,LIGHTGRAY);
 
-		// Texto de rotação
+		//Rotation text
 		DrawText( TextFormat("Rotation: %d degrees", tempFurniture.rotationAngle), 460, 290, 20, LIGHTGRAY);
 	}
 };
 
 
 
-//codigo fodase
+
 struct SceneTwoFactory : public SceneFactory
 {
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneTwo>(); }
