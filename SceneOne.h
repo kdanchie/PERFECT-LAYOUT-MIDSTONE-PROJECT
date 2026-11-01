@@ -12,6 +12,8 @@ public:
 	bool collision = false;
 	Furniture newBox = Furniture(1, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 	Furniture staticBox = Furniture(2, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture* draggedFurniture = nullptr;
+	Vector2 dragOffset = { 0.0f, 0.0f };
 
 	SceneOne() {
 		boxA = { 10, GetScreenHeight() / 2.0f - 50, 200, 100 };
@@ -24,12 +26,34 @@ public:
 
 	void resize(int width, int height) override {}
 	void update(float time, float dt) override {
+		Vector2 mousePosition = GetMousePosition();
 
+		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+			if (CheckCollisionPointRec(mousePosition, staticBox.object)) {
+				draggedFurniture = &staticBox;
+			}
+			else if (CheckCollisionPointRec(mousePosition, newBox.object)) {
+				draggedFurniture = &newBox;
+			}
 
-		newBox.object.x = GetMouseX() - newBox.object.width / 2;
-		newBox.object.y = GetMouseY() - newBox.object.height / 2;
-		newBox.hitbox.x = GetMouseX() - newBox.hitbox.width / 2;
-		newBox.hitbox.y = GetMouseY() - newBox.hitbox.height / 2;
+			if (draggedFurniture != nullptr) {
+				dragOffset = {
+					mousePosition.x - draggedFurniture->object.x,
+					mousePosition.y - draggedFurniture->object.y
+				};
+			}
+		}
+
+		if (draggedFurniture != nullptr && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+			draggedFurniture->object.x = mousePosition.x - dragOffset.x;
+			draggedFurniture->object.y = mousePosition.y - dragOffset.y;
+			draggedFurniture->hitbox.x = draggedFurniture->object.x - (draggedFurniture->object.width / 12);
+			draggedFurniture->hitbox.y = draggedFurniture->object.y - (draggedFurniture->object.height / 12);
+		}
+
+		if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+			draggedFurniture = nullptr;
+		}
 
 		newBox.ScreenLimit(screenUpperLimit);
 		staticBox.ScreenLimit(screenUpperLimit);
