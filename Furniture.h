@@ -11,6 +11,7 @@ public:
 	int attribute; 
 	int color;
 	Ray orentation;
+	float rotation = 0.0f;
 	Rectangle object;
 	Rectangle hitbox;
 	const char* attText;
