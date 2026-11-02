@@ -1,7 +1,7 @@
 #pragma once
 #include "Scene.h"
 #include "Furniture.h"
-#include <cmath> // need std::round
+#include <cmath> // need std::floor
 #include <algorithm> // need std::clamp
 #include <vector>
 
@@ -93,10 +93,13 @@ public:
             furnitures[i].item.object.height = itemSize;
 
             // Hitbox updates simultaneously
-            furnitures[i].item.hitbox.width = itemSize + 10;
-            furnitures[i].item.hitbox.height = itemSize + 10;
-            furnitures[i].item.hitbox.x = furnitures[i].item.object.x - (itemSize / 12);
-            furnitures[i].item.hitbox.y = furnitures[i].item.object.y - (itemSize / 12);
+            float hitboxPadding = itemSize * 0.1f;
+            float hitboxOffset = hitboxPadding / 2.0f;
+
+            furnitures[i].item.hitbox.width = itemSize + hitboxPadding;
+            furnitures[i].item.hitbox.height = itemSize + hitboxPadding;
+            furnitures[i].item.hitbox.x = furnitures[i].item.object.x - hitboxOffset;
+            furnitures[i].item.hitbox.y = furnitures[i].item.object.y - hitboxOffset;
         }
     }
 	void update(float time, float dt) override {
@@ -143,10 +146,15 @@ public:
                 // Forces entity coordinates to be updated to the latest mesh alignment position (if the target mesh is occupied, it will automatically revert to the original col/row coordinates).
                 furnitures[draggedIndex].item.object.x = startX + (furnitures[draggedIndex].col * gridSize) + itemOffset;
                 furnitures[draggedIndex].item.object.y = startY + (furnitures[draggedIndex].row * gridSize) + itemOffset;
-
+                
                 // Hitbox is updated synchronously to ensure consistent judgment.
-                furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - (itemSize / 12);
-                furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - (itemSize / 12);
+                float hitboxPadding = itemSize * 0.1f;
+                float hitboxOffset = hitboxPadding / 2.0f;
+
+                furnitures[draggedIndex].item.hitbox.width = itemSize + hitboxPadding;
+                furnitures[draggedIndex].item.hitbox.height = itemSize + hitboxPadding;
+                furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
+                furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
 
                 draggedIndex = -1;
             }
