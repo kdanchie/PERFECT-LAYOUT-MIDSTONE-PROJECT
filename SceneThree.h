@@ -1,40 +1,66 @@
 #pragma once
 #include "Scene.h"
+#include "Furniture.h"
+#include "Collision.h"
 
 class SceneThree : public Scene {
-	//PUT VARIABLES HERE, OUTSIDE OF ANY SCOPE (refer to SceneOne for any examples)
+
 
 public:
-	SceneThree() = default; // PUT INITALIZERS INSIDE THIS CONSTRUCTOR 
+	Rectangle boxA, boxB, hitboxB;
+	int screenUpperLimit = 40;
+	bool collision = false;
+	Furniture newBox = Furniture(1, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture staticBox = Furniture(2, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+
+	SceneThree() {
+		boxA = { 10, GetScreenHeight() / 2.0f - 50, 200, 100 };
+		boxB = { GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60 };
+		hitboxB = { GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, boxB.width + 15, boxB.height + 15 };
+	};
 	~SceneThree() = default;
 
 	std::string_view get_name() const override { return "Scene Three"; }
 
-	void resize(int width, int height) override {}//you can use this if you wanna resize the window i think but you can probably just ignore it
+	void resize(int width, int height) override {}
 	void update(float time, float dt) override {
-	//PUT ALL UPDATE CODE HERE
-	//movements, checks, etc. this is runnign every tick so this is where the actual stuff happens (eg. physics)
-	//in scene 1 you can see i put the code for the box following the mouse here
-	
-	
-	
-	
-	
+
+
+		newBox.object.x = GetMouseX() - newBox.object.width / 2;
+		newBox.object.y = GetMouseY() - newBox.object.height / 2;
+		newBox.hitbox.x = GetMouseX() - newBox.hitbox.width / 2;
+		newBox.hitbox.y = GetMouseY() - newBox.hitbox.height / 2;
+
+		newBox.ScreenLimit(screenUpperLimit);
+		staticBox.ScreenLimit(screenUpperLimit);
+
+		COLLISION::info(newBox, staticBox, screenUpperLimit);
+
 	}
 	void render() override
 	{
-		//INSERT RENDER CODE HERE. 
-		//you can delete these 2 lines and put whatever you need in here, again refer to SceneOne for an example
-		ClearBackground(DARKGRAY);
-		DrawText(get_name().data(), 10, 10, 20, WHITE);
-		DrawText("Welcome to Perfect Layout!", 250, 200, 20, WHITE);
+		ClearBackground(RAYWHITE);
 
+
+		DrawText("Welcome to Perfect Layout!", 200, 200, 20, LIGHTGRAY);
+		DrawRectangleRec(staticBox.object, GOLD);
+		DrawRectangleLinesEx(staticBox.hitbox, 1, GOLD);
+
+		DrawRectangleRec(newBox.object, BLUE);
+		DrawRectangleLinesEx(newBox.hitbox, 1, BLUE);
+
+		//if (collision)
+		//{
+
+		//	// Draw collision message
+		//	DrawText("COLLISION!", GetScreenWidth() / 2 - MeasureText("COLLISION!", 20) / 2, screenUpperLimit / 2 - 10, 20, BLACK);
+		//}
 	}
 };
 
-
-//dont worry about this i dont really know what it does exactly but juriel had it in here to manage stuff? or something idk
 struct SceneThreeFactory : public SceneFactory
 {
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneThree>(); }
+
 };
+
