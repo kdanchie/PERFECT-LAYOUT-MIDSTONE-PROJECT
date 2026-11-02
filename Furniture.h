@@ -10,6 +10,7 @@ class Furniture{
 public:
 	int attribute; 
 	int color;
+	int rotationAngle;
 	Ray orentation;
 	float rotation = 0.0f;
 	Rectangle object;
@@ -17,17 +18,6 @@ public:
 	const char* attText;
 
 	Furniture() = default;
-
-	Furniture(int givenAttribute, int givenColor, float posX, float posY, float width, float height) {
-		
-		object = { posX, posY, width, height };
-		hitbox = { posX - (width/12), posY - (height/12), object.width + 10, object.height + 10};
-		CheckAttribute(givenAttribute);
-	
-	}
-	~Furniture() = default;
-
-
 
 
 	void ScreenLimit(int screenlimit) {
