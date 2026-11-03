@@ -22,7 +22,7 @@ private:
     
     // Grid size setting (can be changed according to level)
     int gridCols = 5;       // X-axis number of divisions
-    int gridRows = 5;       // Y-axis number of divisions
+    int gridRows = 7;       // Y-axis number of divisions
 
     // These variables are calculated dynamically for each frame and are no longer given fixed absolute values.
     float gridSize = 0.0f; 

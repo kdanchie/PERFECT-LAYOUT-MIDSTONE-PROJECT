@@ -159,12 +159,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Interaction.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Collision.h" />
     <ClInclude Include="Furniture.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Interaction.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneFour.h" />
     <ClInclude Include="SceneOne.h" />
