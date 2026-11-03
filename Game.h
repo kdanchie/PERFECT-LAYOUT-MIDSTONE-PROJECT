@@ -5,6 +5,7 @@
 #include "SceneTwo.h"
 #include "SceneThree.h"
 #include "SceneFour.h"
+//#include "SceneMerge.h"
 
 extern std::string_view PROJECT_NAME = "Hello Raylib";
 extern float PPM = 10.0f; // Pixel Per Meter
@@ -26,7 +27,7 @@ public:
 		scene_manager->add_scene(KEY_TWO, std::make_unique<SceneTwoFactory>());
 		scene_manager->add_scene(KEY_THREE, std::make_unique<SceneThreeFactory>());
 		scene_manager->add_scene(KEY_FOUR, std::make_unique<SceneFourFactory>());
-
+		//scene_manager->add_scene(KEY_FIVE, std::make_unique<SceneMergeFactory>());
 	}
 
 	~Game()

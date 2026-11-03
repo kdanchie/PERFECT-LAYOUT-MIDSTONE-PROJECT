@@ -2,11 +2,12 @@
 #include "raylib.h"
 #include "Scene.h"
 #include "Furniture.h"
+#include "Collision.h"
 #include <cmath> // need std::floor
 #include <algorithm> // need std::clamp
 #include <vector>
 
-
+// Used to remember which "cell" the furniture was placed in.
 struct GridFurniture {
     Furniture item;
     int col = 0;
@@ -14,24 +15,31 @@ struct GridFurniture {
 };
 
 class Interaction {
+public: 
+    int screenUpperLimit = 40;
 
-    private: 
-        std::vector<GridFurniture> furnitures;  // An array storing all furniture on a grid
-        int draggedIndex = -1;                  // Record the index of the furniture currently being dragged (-1 means none).
-        float offsetX = 0.0f;
-        float offsetY = 0.0f;
+    std::vector<GridFurniture> furnitures;  // An array storing all furniture on a grid
+    int draggedIndex = -1;                  // Record the index of the furniture currently being dragged (-1 means none).
+    float offsetX = 0.0f;
+    float offsetY = 0.0f;
 
-        // Grid size setting (can be changed according to level)
-        int gridCols = 5;       // X-axis number of divisions
-        int gridRows = 5;       // Y-axis number of divisions
+    // Grid size setting (can be changed according to level)
+    int gridCols;       // X-axis number of divisions
+    int gridRows;       // Y-axis number of divisions
+    Interaction(int cols, int rows);
 
-        // These variables are calculated dynamically for each frame and are no longer given fixed absolute values.
-        float gridSize = 0.0f;
-        float startX = 0.0f;
-        float startY = 0.0f;
+    // These variables are calculated dynamically for each frame and are no longer given fixed absolute values.
+    float gridPixel = 0.0f;
+    float startX = 0.0f;
+    float startY = 0.0f;
 
-        bool IsGridOccupied(int col, int row, int ignoreIndex = -1);
-        void UpdateGridMetrics();
+    bool IsGridOccupied(int col, int row, int ignoreIndex = -1);
 
+private:
+    void UpdateGridMetrics();
 
+public:
+    void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
+    void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
+    void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
 };
