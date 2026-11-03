@@ -47,7 +47,7 @@ void Interaction::HandleInput(Vector2 mousePos){
 
         //Update Hitbox coordinates, make collision detection able to catch
         float itemSize = gridPixel * 0.8f;
-        float hitboxPadding = itemSize * 0.1f;
+        float hitboxPadding = itemSize * 0.25f;
         float hitboxOffset = hitboxPadding / 2.0f;
         furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
         furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
@@ -91,7 +91,7 @@ void Interaction::HandleInput(Vector2 mousePos){
             furnitures[draggedIndex].item.object.y = startY + (furnitures[draggedIndex].row * gridPixel) + itemOffset;
 
             // Hitbox is updated synchronously to ensure consistent judgment.
-            float hitboxPadding = itemSize * 0.1f;
+            float hitboxPadding = itemSize * 0.25f;
             float hitboxOffset = hitboxPadding / 2.0f;
 
             furnitures[draggedIndex].item.hitbox.width = itemSize + hitboxPadding;
