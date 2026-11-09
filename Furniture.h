@@ -29,7 +29,7 @@ public:
 	~Furniture() = default;
 
 	void ScreenLimit(int screenlimit) {
-		
+
 
 		//stops the box from moving off screen
 		if ((object.x + object.width) >= GetScreenWidth())object.x = GetScreenWidth() - object.width;
