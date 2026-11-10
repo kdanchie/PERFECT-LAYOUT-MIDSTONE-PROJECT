@@ -51,12 +51,25 @@ public:
 
 
 	void CheckAttribute(int attribute) {
-		if (attribute == 1) {
-			attText = "fire";
+		switch (attribute) {
+			case 1:
+				attText = "fire";
+				break;
+			case 2:
+				attText = "water";
+				break;
+			case 3:
+				attText = "earth";
+				break;
+			case 4:
+				attText = "metal";
+				break;
+			case 5:
+				attText = "metal";
+				break;
 		}
-		else if (attribute == 2) {
-			attText = "water";
-		}
+
+
 
 	}
 
