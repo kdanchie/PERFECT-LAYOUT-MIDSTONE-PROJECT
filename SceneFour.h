@@ -1,35 +1,51 @@
 #pragma once
 #include "Scene.h"
+#include "Furniture.h"
+#include "Interaction.h"
 
 class SceneFour : public Scene {
 	//PUT VARIABLES HERE, OUTSIDE OF ANY SCOPE (refer to SceneOne for any examples)
+private:
+   Interaction interact{ 5, 5 };
 
 public:
-	SceneFour() = default; // PUT INITALIZERS INSIDE THIS CONSTRUCTOR 
+	SceneFour() {
+        int numToGenerate = 5;
+
+        for (int i = 0; i < numToGenerate; i++) {
+            int randomAttr = GetRandomValue(1, 2);
+            int randomCol = GetRandomValue(0, interact.gridCols - 1);
+            int randomRow = GetRandomValue(0, interact.gridRows - 1);
+
+            while (interact.IsGridOccupied(randomCol, randomRow)) {
+                randomCol = GetRandomValue(0, interact.gridCols - 1);
+                randomRow = GetRandomValue(0, interact.gridRows - 1);
+            }
+
+            GridFurniture gf;
+            gf.col = randomCol;
+            gf.row = randomRow;
+            gf.item = Furniture(randomAttr, 0, 0, 0, 50, 50);
+            interact.furnitures.push_back(gf);
+        }
+        resize(GetScreenWidth(), GetScreenHeight());
+	}
 	~SceneFour() = default;
 
 	std::string_view get_name() const override { return "Scene Four"; }
 
-	void resize(int width, int height) override {}//you can use this if you wanna resize the window i think but you can probably just ignore it
-	void update(float time, float dt) override {
-	//PUT ALL UPDATE CODE HERE
-	//movements, checks, etc. this is runnign every tick so this is where the actual stuff happens (eg. physics)
-	//in scene 1 you can see i put the code for the box following the mouse here
-	
-	
-	
-	
-	
-	}
-	void render() override
-	{
-		//INSERT RENDER CODE HERE. 
-		//you can delete these 2 lines and put whatever you need in here, again refer to SceneOne for an example
-		ClearBackground(DARKGRAY);
-		DrawText(get_name().data(), 10, 10, 20, WHITE);
-		DrawText("Welcome to Perfect Layout!", 250, 200, 20, WHITE);
+	void resize(int width, int height) override {
+        interact.RefreshScreenLayout();
+    }
 
-	}
+	void update(float time, float dt) override {
+        interact.HandleInput(GetMousePosition());
+    }
+
+	void render() override	{
+		ClearBackground(DARKGRAY);
+        interact.DrawGrid();
+    }
 };
 
 

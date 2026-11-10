@@ -19,6 +19,14 @@ public:
 
 	Furniture() = default;
 
+	Furniture(int givenAttribute, int givenColor, float posX, float posY, float width, float height) {
+
+		object = { posX, posY, width, height };
+		hitbox = { posX - (width / 12), posY - (height / 12), object.width + 10, object.height + 10 };
+		CheckAttribute(givenAttribute);
+
+	}
+	~Furniture() = default;
 
 	void ScreenLimit(int screenlimit) {
 		
@@ -57,9 +65,9 @@ public:
 	{
 		float angleInRad = rotationAngle * DEG2RAD;
 
-		orentation.position = {object.x, object.y, 0.0f};
+		orentation.position = { object.x, object.y, 0.0f };
 
-		orentation.direction = {sinf(angleInRad), -cosf(angleInRad), 0.0f};
+		orentation.direction = { sinf(angleInRad), -cosf(angleInRad), 0.0f };
 	}
 
 
@@ -83,4 +91,5 @@ public:
 
 
 };
+
 

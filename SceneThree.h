@@ -63,4 +63,3 @@ struct SceneThreeFactory : public SceneFactory
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneThree>(); }
 
 };
-
