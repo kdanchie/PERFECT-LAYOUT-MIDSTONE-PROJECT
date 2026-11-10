@@ -10,8 +10,8 @@ public:
 	Rectangle boxA, boxB, hitboxB;
 	int screenUpperLimit = 40;
 	bool collision = false;
-	Furniture newBox = Furniture(1, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
-	Furniture staticBox = Furniture(2, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture newBox = Furniture(Attribute::Fire, Category::Storage, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture staticBox = Furniture(Attribute::Water, Category::Rest, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 
 	SceneThree() {
 		boxA = { 10, GetScreenHeight() / 2.0f - 50, 200, 100 };
