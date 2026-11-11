@@ -12,6 +12,8 @@ struct GridFurniture {
     Furniture item;
     int col = 0;
     int row = 0;
+    int spanCols = 1;
+    int spanRows = 1;
 };
 
 class Interaction {
@@ -33,7 +35,7 @@ public:
     float startX = 0.0f;
     float startY = 0.0f;
 
-    bool IsGridOccupied(int col, int row, int ignoreIndex = -1);
+    bool IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex = -1);
 
 private:
     void UpdateGridMetrics();

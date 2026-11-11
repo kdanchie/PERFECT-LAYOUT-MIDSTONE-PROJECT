@@ -167,6 +167,8 @@
     <ClInclude Include="Collision.h" />
     <ClInclude Include="Furniture.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Grid.h" />
+    <ClInclude Include="FengShuiTypes.h" />
     <ClInclude Include="Interaction.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneFour.h" />
