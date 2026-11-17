@@ -12,6 +12,7 @@ public:
 	bool collision = false;
 	Furniture newBox = Furniture(Attribute::Fire, Category::Storage, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 	Furniture staticBox = Furniture(Attribute::Water, Category::Rest, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	int totalPoints;
 
 	SceneThree() {
 		boxA = { 10, GetScreenHeight() / 2.0f - 50, 200, 100 };
@@ -34,7 +35,15 @@ public:
 		newBox.ScreenLimit(screenUpperLimit);
 		staticBox.ScreenLimit(screenUpperLimit);
 
+		std::vector<Furniture> PlacedFurniture;
+		PlacedFurniture.push_back(newBox);
+		PlacedFurniture.push_back(staticBox);
+
 		COLLISION::info(newBox, staticBox, screenUpperLimit);
+
+		
+		totalPoints = COLLISION::FinalPoints(PlacedFurniture);
+			
 
 	}
 	void render() override
@@ -48,6 +57,10 @@ public:
 
 		DrawRectangleRec(newBox.object, BLUE);
 		DrawRectangleLinesEx(newBox.hitbox, 1, BLUE);
+
+		if (IsKeyPressed(KEY_SPACE)) {
+			DrawText(TextFormat("The point total is %d", totalPoints), GetScreenWidth() / 2 - MeasureText("the point total is num", 20) / 2, screenUpperLimit / 2 + 30, 20, BLACK);
+		}
 
 		//if (collision)
 		//{
