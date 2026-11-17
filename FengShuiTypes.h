@@ -8,8 +8,7 @@ enum class FengShuiElement {
 	Water,
 };
 
-struct FurnitureData {
-	FengShuiElement Element;
-	//bool IsSharp;
-	// ... other restrictions
+enum class CellType {
+	None,
+	
 };
