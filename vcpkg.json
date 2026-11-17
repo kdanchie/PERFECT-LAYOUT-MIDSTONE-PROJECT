@@ -1,6 +1,7 @@
 {
   "dependencies": [
-    "raylib"
+    "raylib",
+    "tmxlite"
   ],
   "overrides": [
     {
