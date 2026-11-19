@@ -10,8 +10,8 @@ public:
 	Rectangle boxA, boxB, hitboxB;
 	int screenUpperLimit = 40;
 	bool collision = false;
-	Furniture newBox = Furniture(1, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
-	Furniture staticBox = Furniture(2, 1, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture newBox = Furniture(Attribute::Water, Category::Electric, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture staticBox = Furniture(Attribute::Water, Category::Plant, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 	Furniture* selectedFurniture = nullptr;
 	Furniture* draggedFurniture = nullptr;
 	Vector2 dragOffset = { 0.0f, 0.0f };

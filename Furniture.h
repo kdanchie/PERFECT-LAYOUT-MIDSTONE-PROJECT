@@ -2,31 +2,61 @@
 #include "raylib.h"
 #include <iostream>
 #include <string>
+#include <string_view>
+#include <vector>
 
+enum Attribute {
+	Fire,
+	Water,
+	Earth,
+	Metal,
+	Wood 
+};
+
+enum Category {
+	Rest,
+	Storage,
+	Plant,
+	Electric
+};
+
+const std::vector<std::string_view> AttributeNames = { "Fire", "Water", "Earth", "Metal", "Wood" };
+const std::vector<std::string_view> CategoryNames = { "Rest", "Storage", "Plant", "Electric" };
 
 
 class Furniture{
 
 public:
-	int attribute; 
-	int color;
+	Attribute attribute; 
+	Category category;
 	int rotationAngle;
 	Ray orentation;
 	float rotation = 0.0f;
 	Rectangle object;
 	Rectangle hitbox;
-	const char* attText;
+	int points;
+	int baseValues[4] = { 100, 75, 25, 50 };
+
+
 
 	Furniture() = default;
 
-	Furniture(int givenAttribute, int givenColor, float posX, float posY, float width, float height) {
+	Furniture(Attribute attribute, Category category, float posX, float posY, float width, float height) 
+		: attribute(attribute), category(category), object({ posX, posY, width, height }) {
 
-		object = { posX, posY, width, height };
 		hitbox = { posX - (width / 12), posY - (height / 12), object.width + 10, object.height + 10 };
-		CheckAttribute(givenAttribute);
+		points = baseValues[category];
 
 	}
 	~Furniture() = default;
+
+	std::string_view GetAttributeName(Attribute attribute) const {
+		return AttributeNames[(int)attribute];
+	}
+
+	std::string_view GetCatName(Category category) const {
+		return CategoryNames[(int)category];
+	}
 
 	void ScreenLimit(int screenlimit) {
 		
@@ -48,16 +78,9 @@ public:
 
 
 	}
-
-
-	void CheckAttribute(int attribute) {
-		if (attribute == 1) {
-			attText = "fire";
-		}
-		else if (attribute == 2) {
-			attText = "water";
-		}
-
+	
+	const void AddPoints(int plusPoints) {
+		points += plusPoints;
 	}
 
 	// Updates the Ray position and direction based on the furniture rotation

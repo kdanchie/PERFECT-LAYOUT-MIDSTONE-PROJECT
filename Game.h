@@ -27,6 +27,7 @@ public:
 		scene_manager->add_scene(KEY_ONE, std::make_unique<SceneOneFactory>());
 		scene_manager->add_scene(KEY_TWO, std::make_unique<SceneTwoFactory>());
 		scene_manager->add_scene(KEY_EQUAL, std::make_unique<SceneTwoPlusFactory>());
+		//scene_manager->add_scene(KEY_TWO, std::make_unique<SceneTwoFactory>());
 		scene_manager->add_scene(KEY_THREE, std::make_unique<SceneThreeFactory>());
 		scene_manager->add_scene(KEY_FOUR, std::make_unique<SceneFourFactory>());
 		//scene_manager->add_scene(KEY_FIVE, std::make_unique<SceneMergeFactory>());
