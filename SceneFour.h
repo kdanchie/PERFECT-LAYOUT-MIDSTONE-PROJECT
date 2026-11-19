@@ -13,7 +13,9 @@ public:
         int numToGenerate = 5;
 
         for (int i = 0; i < numToGenerate; i++) {
-            int randomAttr = GetRandomValue(1, 2);
+            int randomAttr = GetRandomValue(0, 4);
+            int randomCol = GetRandomValue(0, interact.gridCols - 1);
+            int randomRow = GetRandomValue(0, interact.gridRows - 1);
 
             //Rrandomly generate different furniture sizes such as 1x1 or 1x2.
             int sCols = GetRandomValue(1, 2);
@@ -32,9 +34,7 @@ public:
             GridFurniture gf;
             gf.col = randomCol;
             gf.row = randomRow;
-            gf.spanCols = sCols;
-            gf.spanRows = sRows;
-            gf.item = Furniture(randomAttr, 0, 0, 0, 50, 50);
+            gf.item = Furniture((Attribute)randomAttr, Category::Electric, 0, 0, 50, 50);
             interact.furnitures.push_back(gf);
         }
         resize(GetScreenWidth(), GetScreenHeight());

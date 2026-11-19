@@ -135,7 +135,7 @@ void Interaction::DrawGrid(){
 
     // Draw all furniture and text
     for (const auto& f : furnitures) {
-        Color boxColor = (f.item.attText == std::string("fire")) ? RED : BLUE;
+        Color boxColor = (f.item.GetAttributeName(f.item.attribute).data()) ? RED : BLUE;
         Vector2 origin = { f.item.object.width / 2.0f, f.item.object.height / 2.0f };
 
         Rectangle renderRec = f.item.object;
@@ -144,7 +144,7 @@ void Interaction::DrawGrid(){
         DrawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
 
         DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);
-        DrawText(f.item.attText, f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
+        DrawText(f.item.GetAttributeName(f.item.attribute).data(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
 
         //Check for collisions with all other objects on the field that are not being dragged.(Develop visually debugged text)
         if (draggedIndex != -1) {

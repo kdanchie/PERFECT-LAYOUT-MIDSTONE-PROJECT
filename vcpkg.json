@@ -1,7 +1,6 @@
 {
   "dependencies": [
     "raylib",
-    "nlohmann-json",
     "tmxlite"
   ],
   "overrides": [
