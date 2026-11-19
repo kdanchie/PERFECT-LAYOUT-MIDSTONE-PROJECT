@@ -82,5 +82,37 @@ public:
 	const void AddPoints(int plusPoints) {
 		points += plusPoints;
 	}
+
+	// Updates the Ray position and direction based on the furniture rotation
+	void updateRay()
+	{
+		float angleInRad = rotationAngle * DEG2RAD;
+
+		orentation.position = { object.x, object.y, 0.0f };
+
+		orentation.direction = { sinf(angleInRad), -cosf(angleInRad), 0.0f };
+	}
+
+
+	// Draw the Ray for debugging purposes
+	void drawRay()
+	{
+		Vector2 start = {
+			orentation.position.x,
+			orentation.position.y
+		};
+
+		Vector2 end = {
+			start.x + orentation.direction.x * 1000.0f,
+			start.y + orentation.direction.y * 1000.0f
+		};
+
+		DrawLineEx(start, end, 2.0f, RED);
+	}
+
+
+
+
 };
+
 
