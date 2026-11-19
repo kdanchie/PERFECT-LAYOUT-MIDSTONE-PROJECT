@@ -160,6 +160,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Interaction.cpp" />
+    <ClCompile Include="LevelGenerator.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Collision.cpp" />
   </ItemGroup>
@@ -167,13 +168,19 @@
     <ClInclude Include="Collision.h" />
     <ClInclude Include="Furniture.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Grid.h" />
+    <ClInclude Include="FengShuiTypes.h" />
     <ClInclude Include="Interaction.h" />
+    <ClInclude Include="LevelGenerator.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneFour.h" />
     <ClInclude Include="SceneOne.h" />
     <ClInclude Include="SceneThree.h" />
     <ClInclude Include="SceneTwo.h" />
     <ClInclude Include="SceneTwoPlus.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="vcpkg.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

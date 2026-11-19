@@ -2,10 +2,20 @@
 
 Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) {}
 
-bool Interaction::IsGridOccupied(int col, int row, int ignoreIndex){
+bool Interaction::IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex){
     for (int i = 0; i < furnitures.size(); i++) {
         if (i == ignoreIndex) continue;
-        if (furnitures[i].col == col && furnitures[i].row == row) {
+
+        int fCol = furnitures[i].col;
+        int fRow = furnitures[i].row;
+        int fSpanCols = furnitures[i].spanCols;
+        int fSpanRows = furnitures[i].spanRows;
+
+        // Check if the grid ranges of the two objects overlap on both the X and Y axes.
+        bool overlapX = (targetCol < fCol + fSpanCols) && (targetCol + spanCols > fCol);
+        bool overlapY = (targetRow < fRow + fSpanRows) && (targetRow + spanRows > fRow);
+
+        if (overlapX && overlapY) {
             return true;
         }
     }
@@ -69,19 +79,23 @@ void Interaction::HandleInput(Vector2 mousePos){
         /*furnitures[draggedIndex].item.ScreenLimit(screenUpperLimit);*/
           
         if (IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
+            // Get the mesh size of the current object
+            int sCols = furnitures[draggedIndex].spanCols;
+            int sRows = furnitures[draggedIndex].spanRows;
+
             // Use the object's center point to calculate which grid it should be placed in.
-            float centerX = furnitures[draggedIndex].item.object.x + (itemSize / 2.0f);
-            float centerY = furnitures[draggedIndex].item.object.y + (itemSize / 2.0f);
+            float centerX = furnitures[draggedIndex].item.object.x + (furnitures[draggedIndex].item.object.width / 2.0f);
+            float centerY = furnitures[draggedIndex].item.object.y + (furnitures[draggedIndex].item.object.height / 2.0f);
 
             int targetCol = std::floor((centerX - startX) / gridPixel);
             int targetRow = std::floor((centerY - startY) / gridPixel);
 
             // Restricted within the boundaries
-            targetCol = std::clamp(targetCol, 0, gridCols - 1);
-            targetRow = std::clamp(targetRow, 0, gridRows - 1);
+            targetCol = std::clamp(targetCol, 0, gridCols - sCols);
+            targetRow = std::clamp(targetRow, 0, gridRows - sRows);
 
             // If the target grid is not occupied, update its logical location.
-            if (!IsGridOccupied(targetCol, targetRow, draggedIndex)) {
+            if (!IsAreaOccupied(targetCol, targetRow, sCols, sRows, draggedIndex)) {
                 furnitures[draggedIndex].col = targetCol;
                 furnitures[draggedIndex].row = targetRow;
             }
@@ -89,13 +103,14 @@ void Interaction::HandleInput(Vector2 mousePos){
             // Forces entity coordinates to be updated to the latest mesh alignment position (if the target mesh is occupied, it will automatically revert to the original col/row coordinates).
             furnitures[draggedIndex].item.object.x = startX + (furnitures[draggedIndex].col * gridPixel) + itemOffset;
             furnitures[draggedIndex].item.object.y = startY + (furnitures[draggedIndex].row * gridPixel) + itemOffset;
-
             // Hitbox is updated synchronously to ensure consistent judgment.
-            float hitboxPadding = itemSize * 0.25f;
+            float actualWidth = (sCols * gridPixel) - (itemOffset * 2.0f);
+            float actualHeight = (sRows * gridPixel) - (itemOffset * 2.0f);
+            float hitboxPadding = gridPixel * 0.8f * 0.25f;
             float hitboxOffset = hitboxPadding / 2.0f;
 
-            furnitures[draggedIndex].item.hitbox.width = itemSize + hitboxPadding;
-            furnitures[draggedIndex].item.hitbox.height = itemSize + hitboxPadding;
+            furnitures[draggedIndex].item.hitbox.width = actualWidth + hitboxPadding;
+            furnitures[draggedIndex].item.hitbox.height = actualHeight + hitboxPadding;
             furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
             furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
 
@@ -147,21 +162,25 @@ void Interaction::RefreshScreenLayout() {
     UpdateGridMetrics();
 
     // Based on the new grid size, reposition the pixel coordinates of all furniture and the Hitbox size at once.
-    float itemSize = gridPixel * 0.8f;
-    float itemOffset = (gridPixel - itemSize) / 2.0f;
+    float itemOffset = (gridPixel - (gridPixel * 0.8f)) / 2.0f;
     for (int i = 0; i < furnitures.size(); i++) {
+        int sCols = furnitures[i].spanCols;
+        int sRows = furnitures[i].spanRows;
+
         furnitures[i].item.object.x = startX + (furnitures[i].col * gridPixel) + itemOffset;
         furnitures[i].item.object.y = startY + (furnitures[i].row * gridPixel) + itemOffset;
-        furnitures[i].item.object.width = itemSize;
-        furnitures[i].item.object.height = itemSize;
+        // Width and height need to be calculated based on the number of grid cells occupied, and the margins should be deducted.
+        furnitures[i].item.object.width = (sCols * gridPixel) - (itemOffset * 2.0f);
+        furnitures[i].item.object.height = (sRows * gridPixel) - (itemOffset * 2.0f);
 
         // Hitbox updates simultaneously
-        float hitboxPadding = itemSize * 0.1f;
+        float hitboxPadding = gridPixel * 0.8f * 0.1f;
         float hitboxOffset = hitboxPadding / 2.0f;
 
-        furnitures[i].item.hitbox.width = itemSize + hitboxPadding;
-        furnitures[i].item.hitbox.height = itemSize + hitboxPadding;
+        furnitures[i].item.hitbox.width = furnitures[i].item.object.width + hitboxPadding;
+        furnitures[i].item.hitbox.height = furnitures[i].item.object.height + hitboxPadding;
         furnitures[i].item.hitbox.x = furnitures[i].item.object.x - hitboxOffset;
         furnitures[i].item.hitbox.y = furnitures[i].item.object.y - hitboxOffset;
     }
+    
 }
