@@ -77,12 +77,20 @@ public:
 
         for (int i = 0; i < numToGenerate; i++) {
             int randomAttr = GetRandomValue(0, 4);
-            int randomCol = GetRandomValue(0, interact.gridCols - 1);
-            int randomRow = GetRandomValue(0, interact.gridRows - 1);
+           //int randomCol = GetRandomValue(0, interact.gridCols - 1);
+           //int randomRow = GetRandomValue(0, interact.gridRows - 1);
 
-            while (interact.IsGridOccupied(randomCol, randomRow)) {
-                randomCol = GetRandomValue(0, interact.gridCols - 1);
-                randomRow = GetRandomValue(0, interact.gridRows - 1);
+            //Rrandomly generate different furniture sizes such as 1x1 or 1x2.
+            int sCols = GetRandomValue(1, 2);
+            int sRows = GetRandomValue(1, 2);
+
+            // Boundary limits must deduct furniture dimensions
+            int randomCol = GetRandomValue(0, interact.gridCols - sCols);
+            int randomRow = GetRandomValue(0, interact.gridRows - sRows);
+
+            while (interact.IsAreaOccupied(randomCol, randomRow, sCols, sRows)) {
+                randomCol = GetRandomValue(0, interact.gridCols - sCols);
+                randomRow = GetRandomValue(0, interact.gridRows - sRows);
             }
 
             GridFurniture gf;
