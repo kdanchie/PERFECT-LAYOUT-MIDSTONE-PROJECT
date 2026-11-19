@@ -76,7 +76,7 @@ public:
         int numToGenerate = 9;
 
         for (int i = 0; i < numToGenerate; i++) {
-            int randomAttr = GetRandomValue(1, 2);
+            int randomAttr = GetRandomValue(0, 4);
             int randomCol = GetRandomValue(0, interact.gridCols - 1);
             int randomRow = GetRandomValue(0, interact.gridRows - 1);
 
@@ -88,7 +88,7 @@ public:
             GridFurniture gf;
             gf.col = randomCol;
             gf.row = randomRow;
-            gf.item = Furniture(randomAttr, 0, 0, 0, 50, 50);
+            gf.item = Furniture(Attribute(randomAttr), Category::Electric, 0, 0, 50, 50);
 
             gf.item.rotationAngle = 0;
 
