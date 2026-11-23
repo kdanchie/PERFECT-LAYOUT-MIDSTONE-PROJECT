@@ -38,10 +38,10 @@ public:
     bool IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex = -1);
 
 private:
-    void UpdateGridMetrics();
+    //void UpdateGridMetrics();
 
 public:
-    void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
+    //void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
 };

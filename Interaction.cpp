@@ -22,17 +22,6 @@ bool Interaction::IsAreaOccupied(int targetCol, int targetRow, int spanCols, int
     return false;
 }
 
-void Interaction::UpdateGridMetrics(){
-    // Make the grid occupy 80% of the shortest side of the viewport to achieve dynamic scaling.
-    float minScreenSize = std::min(GetScreenWidth(), GetScreenHeight());
-    gridPixel = (minScreenSize * 0.8f) / std::max(gridCols, gridRows);
-
-    float gridTotalWidth = gridCols * gridPixel;
-    float gridTotalHeight = gridRows * gridPixel;
-    startX = (GetScreenWidth() - gridTotalWidth) / 2.0f;
-    startY = (GetScreenHeight() - gridTotalHeight) / 2.0f;
-}
-
 void Interaction::HandleInput(Vector2 mousePos){
     float itemSize = gridPixel * 0.8f;
     float itemOffset = (gridPixel - itemSize) / 2.0f;
@@ -83,12 +72,9 @@ void Interaction::HandleInput(Vector2 mousePos){
             int sCols = furnitures[draggedIndex].spanCols;
             int sRows = furnitures[draggedIndex].spanRows;
 
-            // Use the object's center point to calculate which grid it should be placed in.
-            float centerX = furnitures[draggedIndex].item.object.x + (furnitures[draggedIndex].item.object.width / 2.0f);
-            float centerY = furnitures[draggedIndex].item.object.y + (furnitures[draggedIndex].item.object.height / 2.0f);
-
-            int targetCol = std::floor((centerX - startX) / gridPixel);
-            int targetRow = std::floor((centerY - startY) / gridPixel);
+            // Calculate which grid it should be placed in.
+            int targetCol = (int)std::round((furnitures[draggedIndex].item.object.x - itemOffset - startX) / gridPixel);
+            int targetRow = (int)std::round((furnitures[draggedIndex].item.object.y - itemOffset - startY) / gridPixel);
 
             // Restricted within the boundaries
             targetCol = std::clamp(targetCol, 0, gridCols - sCols);
@@ -135,7 +121,15 @@ void Interaction::DrawGrid(){
 
     // Draw all furniture and text
     for (const auto& f : furnitures) {
-        Color boxColor = (f.item.GetAttributeName(f.item.attribute).data()) ? RED : BLUE;
+        Color boxColor = GRAY;
+        switch (f.item.element) {
+        case FengShuiElement::Wood:  boxColor = DARKGREEN; break;
+        case FengShuiElement::Fire:  boxColor = RED;       break;
+        case FengShuiElement::Earth: boxColor = BROWN;     break;
+        case FengShuiElement::Metal: boxColor = GOLD;      break;
+        case FengShuiElement::Water: boxColor = BLUE;      break;
+        default:                     boxColor = GRAY;      break;
+        }
         Vector2 origin = { f.item.object.width / 2.0f, f.item.object.height / 2.0f };
 
         Rectangle renderRec = f.item.object;
@@ -144,7 +138,7 @@ void Interaction::DrawGrid(){
         DrawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
 
         DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);
-        DrawText(f.item.GetAttributeName(f.item.attribute).data(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
+        DrawText(f.item.GetElementNameStr().data(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
 
         //Check for collisions with all other objects on the field that are not being dragged.(Develop visually debugged text)
         if (draggedIndex != -1) {
@@ -155,32 +149,4 @@ void Interaction::DrawGrid(){
             }
         }
     }
-}
-
-void Interaction::RefreshScreenLayout() {
-    // The grid is only recalculated when the viewport is resized by the player.
-    UpdateGridMetrics();
-
-    // Based on the new grid size, reposition the pixel coordinates of all furniture and the Hitbox size at once.
-    float itemOffset = (gridPixel - (gridPixel * 0.8f)) / 2.0f;
-    for (int i = 0; i < furnitures.size(); i++) {
-        int sCols = furnitures[i].spanCols;
-        int sRows = furnitures[i].spanRows;
-
-        furnitures[i].item.object.x = startX + (furnitures[i].col * gridPixel) + itemOffset;
-        furnitures[i].item.object.y = startY + (furnitures[i].row * gridPixel) + itemOffset;
-        // Width and height need to be calculated based on the number of grid cells occupied, and the margins should be deducted.
-        furnitures[i].item.object.width = (sCols * gridPixel) - (itemOffset * 2.0f);
-        furnitures[i].item.object.height = (sRows * gridPixel) - (itemOffset * 2.0f);
-
-        // Hitbox updates simultaneously
-        float hitboxPadding = gridPixel * 0.8f * 0.1f;
-        float hitboxOffset = hitboxPadding / 2.0f;
-
-        furnitures[i].item.hitbox.width = furnitures[i].item.object.width + hitboxPadding;
-        furnitures[i].item.hitbox.height = furnitures[i].item.object.height + hitboxPadding;
-        furnitures[i].item.hitbox.x = furnitures[i].item.object.x - hitboxOffset;
-        furnitures[i].item.hitbox.y = furnitures[i].item.object.y - hitboxOffset;
-    }
-    
 }

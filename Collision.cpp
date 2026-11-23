@@ -12,7 +12,7 @@ namespace COLLISION {
 		if (CheckCollisionRecs(a.hitbox, b.hitbox)) {
 
 			DrawText(TextFormat("%s %s collided with %s %s", 
-				a.GetCatName(a.category).data(), a.GetAttributeName(a.attribute).data(), b.GetCatName(b.category).data(), b.GetAttributeName(b.attribute).data()),
+				a.GetCatName(a.category).data(), a.GetElementNameStr().data(), b.GetCatName(b.category).data(), b.GetElementNameStr().data()),
 				GetScreenWidth() / 2 - MeasureText("blank blank collided with blank blank", 20) / 2, screenLimit / 2 - 10, 20, BLACK);
 
 		}
@@ -31,13 +31,13 @@ namespace COLLISION {
 		//}
 	}
 	int fireUpdate(const Furniture& a, const Furniture& b){
-		switch(b.attribute)
-			case 2:
+		switch (b.element) {
+		case FengShuiElement::Earth:
 			return 100;
 
-
-
-		return 0;
+		default:
+			return 0;
+		}
 	}
 	int FinalPoints(std::vector<Furniture> levelItems){
 		int points = 0;
