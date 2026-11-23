@@ -1,3 +1,4 @@
+#if 0
 #pragma once
 #include "Scene.h"
 #include "Furniture.h"
@@ -66,3 +67,4 @@ struct SceneFourFactory : public SceneFactory
 {
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneFour>(); }
 };
+#endif

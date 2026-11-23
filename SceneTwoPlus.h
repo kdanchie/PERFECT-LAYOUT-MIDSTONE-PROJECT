@@ -1,26 +1,17 @@
 
 #pragma once
-
 #include "Scene.h"
 #include "raylib.h"
 #include "Furniture.h"
 #include "Interaction.h"
-#include <tmxlite/Map.hpp>
-#include <tmxlite/TileLayer.hpp>
+#include "LevelGenerator.h"
 
 
 class SceneTwoPlus : public Scene
 {
 private:
-    tmx::Map map;
-    Texture2D tilesetTexture{};
-
+    LevelGenerator level; // 取代原本一堆地圖變數
     Camera2D camera{};
-
-    float mapWidth = 0;
-    float mapHeight = 0;
-
-    bool mapLoaded = false;
 
     //=======Grid Stuff========
     Interaction interact{ 15, 8 };
@@ -30,56 +21,24 @@ public:
     SceneTwoPlus()
     {
         //load the tmx map
-        mapLoaded = map.load("assets/maps/testmap.tmx");
-
-        if (!mapLoaded)
+        if (!level.Load("assets/maps/testmap.tmx", "assets/maps/tileset.png"))
         {
-            TraceLog(LOG_ERROR, "Could not load map");
             return;
         }
-
-        //get the tilesets used by the map
-        const auto& tilesets = map.getTilesets();
-
-        if (tilesets.empty())
-        {
-            TraceLog(LOG_ERROR, "No tileset found!");
-            mapLoaded = false;
-            return;
-        }
-
-        //load the tileset image
-        tilesetTexture = LoadTexture("assets/maps/tileset.png");
-
-        if (!IsTextureValid(tilesetTexture))
-        {
-            TraceLog(LOG_ERROR, "Could not load tileset!");
-            mapLoaded = false;
-            return;
-        }
-
-        //calculate the map size in pixels
-        const auto mapSize = map.getTileCount();
-        const auto tileSize = map.getTileSize();
-
-        mapWidth = (float)(mapSize.x * tileSize.x);
-        mapHeight = (float)(mapSize.y * tileSize.y);
 
         //=======Grid Stuff========
         int houseStartCol = 5;
         int houseStartRow = 3;
 
-        interact.gridPixel = (float)tileSize.x;
-        interact.startX = (float)(houseStartCol * tileSize.x);
-        interact.startY = (float)(houseStartRow * tileSize.y);
+        interact.gridPixel = level.GetTileWidth();
+        interact.startX = houseStartCol * level.GetTileWidth();
+        interact.startY = houseStartRow * level.GetTileHeight();
 
         int numToGenerate = 9;
 
         for (int i = 0; i < numToGenerate; i++) {
-            int randomAttr = GetRandomValue(0, 4);
-           //int randomCol = GetRandomValue(0, interact.gridCols - 1);
-           //int randomRow = GetRandomValue(0, interact.gridRows - 1);
-
+            int randomAttr = GetRandomValue(1, 5);
+          
             //Rrandomly generate different furniture sizes such as 1x1 or 1x2.
             int sCols = GetRandomValue(1, 2);
             int sRows = GetRandomValue(1, 2);
@@ -96,19 +55,21 @@ public:
             GridFurniture gf;
             gf.col = randomCol;
             gf.row = randomRow;
-            gf.item = Furniture(Attribute(randomAttr), Category::Electric, 0, 0, 50, 50);
-
+            gf.spanCols = sCols; // Remember how many grid spaces wide this piece of furniture is.
+            gf.spanRows = sRows; // Remember how many grid spaces high this piece of furniture is.
+            gf.item = Furniture((FengShuiElement)randomAttr, Category::Electric, 0, 0, 50, 50);
             gf.item.rotationAngle = 0;
 
             float itemSize = interact.gridPixel * 0.8f;
             float itemOffset = (interact.gridPixel - itemSize) / 2.0f;
+            float actualWidth = (sCols * interact.gridPixel) - (itemOffset * 2.0f);
+            float actualHeight = (sRows * interact.gridPixel) - (itemOffset * 2.0f);
 
-            gf.item.object =
-            {
+            gf.item.object = {
                 interact.startX + (gf.col * interact.gridPixel) + itemOffset,
                 interact.startY + (gf.row * interact.gridPixel) + itemOffset,
-                itemSize,
-                itemSize
+                actualWidth,
+                actualHeight
             };
 
             float hitboxPadding = itemSize * 0.1f;
@@ -118,8 +79,8 @@ public:
             {
                 gf.item.object.x - hitboxOffset,
                 gf.item.object.y - hitboxOffset,
-                itemSize + hitboxPadding,
-                itemSize + hitboxPadding
+                actualWidth + hitboxPadding,
+                actualHeight + hitboxPadding
             };
 
             interact.furnitures.push_back(gf);
@@ -130,20 +91,17 @@ public:
     }
 
 
-    ~SceneTwoPlus()
-    {
-        if (IsTextureValid(tilesetTexture))
-            UnloadTexture(tilesetTexture);
-    }
-
+    ~SceneTwoPlus() = default;
+    
     std::string_view get_name() const override
     {
         return "Scene Two Plus";
     }
 
     //adjust the camera when the window is resized
-    void resize(int width, int height) override
-    {
+    void resize(int width, int height) override{
+        float mapWidth = level.GetMapWidth();
+        float mapHeight = level.GetMapHeight();
         if (mapWidth <= 0 || mapHeight <= 0)
             return;
 
@@ -161,8 +119,7 @@ public:
     }
 
 
-    void update(float time, float dt) override
-    {
+    void update(float time, float dt) override{
         //=======Grid Stuff========
         Vector2 mouseWorld = GetScreenToWorld2D(GetMousePosition(), camera);
 
@@ -170,74 +127,16 @@ public:
     }
 
 
-    void render() override
-    {
+    void render() override{
         ClearBackground(Color{ 28, 235, 162, 225 });
 
-        if (!mapLoaded)
-            return;
-
-        //get tileset and tile size information
-        const auto& tileset = map.getTilesets()[0];
-
-        const auto tileSize = map.getTileSize();
-        const auto sourceTileSize = tileset.getTileSize();
-
-        //calculate how many tiles fit in one row of the tileset image
-        int columns = tilesetTexture.width / sourceTileSize.x;
-
-        if (columns <= 0)
+        if (!level.IsLoaded())
             return;
 
         //apply the camera settings
         BeginMode2D(camera);
 
-        //go through all map layers
-        for (const auto& layer : map.getLayers())
-        {
-            //skip layers that are not tile layers
-            if (layer->getType() != tmx::Layer::Type::Tile)
-                continue;
-
-            //get the tiles from the current layer
-            const auto& tileLayer =
-                layer->getLayerAs<tmx::TileLayer>();
-
-            const auto& tiles = tileLayer.getTiles();
-            const auto layerSize = tileLayer.getSize();
-
-            //go through every tile position in the layer
-            for (unsigned int y = 0; y < layerSize.y; y++)
-            {
-                for (unsigned int x = 0; x < layerSize.x; x++)
-                {
-                    //get the tile index from its x/y position
-                    int index = x + y * layerSize.x;
-
-                    if (index >= tiles.size())
-                        continue;
-
-                    //get the tile id
-                    unsigned int id = tiles[index].ID;
-
-                    //skip empty tiles and tiles outside this tileset
-                    if (id == 0 || id < tileset.getFirstGID())
-                        continue;
-
-                    //convert the global id to a local tileset id
-                    int localID = id - tileset.getFirstGID();
-
-                    //find the tile s position inside the tileset image
-                    Rectangle source = { (float)((localID % columns) * sourceTileSize.x), (float)((localID / columns) * sourceTileSize.y), (float)sourceTileSize.x,(float)sourceTileSize.y };
-
-                    //set where the tile should appear on the map
-                    Rectangle destination = { (float)(x * tileSize.x), (float)(y * tileSize.y), (float)tileSize.x, (float)tileSize.y };
-
-                    //draw the selected tile at its map position
-                    DrawTexturePro(tilesetTexture, source, destination, { 0, 0 }, 0.0f, WHITE);
-                }
-            }
-        }
+        level.Draw();
 
         interact.DrawGrid();
 

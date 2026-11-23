@@ -1,17 +1,11 @@
 #pragma once
 #include "raylib.h"
+#include "FengShuiTypes.h"
 #include <iostream>
 #include <string>
 #include <string_view>
 #include <vector>
-
-enum Attribute {
-	Fire,
-	Water,
-	Earth,
-	Metal,
-	Wood 
-};
+#include <cmath>
 
 enum Category {
 	Rest,
@@ -20,29 +14,24 @@ enum Category {
 	Electric
 };
 
-const std::vector<std::string_view> AttributeNames = { "Fire", "Water", "Earth", "Metal", "Wood" };
 const std::vector<std::string_view> CategoryNames = { "Rest", "Storage", "Plant", "Electric" };
 
-
-class Furniture{
-
+class Furniture {
 public:
-	Attribute attribute; 
-	Category category;
-	int rotationAngle;
-	Ray orentation;
+	FengShuiElement element = FengShuiElement::None; // Replace the original Attribute
+	Category category = Category::Rest;
+	int rotationAngle = 0;
+	Ray orentation{};
 	float rotation = 0.0f;
-	Rectangle object;
-	Rectangle hitbox;
-	int points;
+	Rectangle object{};
+	Rectangle hitbox{};
+	int points = 0;
 	int baseValues[4] = { 100, 75, 25, 50 };
-
-
 
 	Furniture() = default;
 
-	Furniture(Attribute attribute, Category category, float posX, float posY, float width, float height) 
-		: attribute(attribute), category(category), object({ posX, posY, width, height }) {
+	Furniture(FengShuiElement element, Category category, float posX, float posY, float width, float height)
+		: element(element), category(category), object({ posX, posY, width, height }) {
 
 		hitbox = { posX - (width / 12), posY - (height / 12), object.width + 10, object.height + 10 };
 		points = baseValues[category];
@@ -50,8 +39,8 @@ public:
 	}
 	~Furniture() = default;
 
-	std::string_view GetAttributeName(Attribute attribute) const {
-		return AttributeNames[(int)attribute];
+	std::string_view GetElementNameStr() const {
+		return GetElementName(element);
 	}
 
 	std::string_view GetCatName(Category category) const {
@@ -59,7 +48,7 @@ public:
 	}
 
 	void ScreenLimit(int screenlimit) {
-		
+
 
 		//stops the box from moving off screen
 		if ((object.x + object.width) >= GetScreenWidth())object.x = GetScreenWidth() - object.width;
@@ -78,7 +67,7 @@ public:
 
 
 	}
-	
+
 	const void AddPoints(int plusPoints) {
 		points += plusPoints;
 	}
@@ -106,13 +95,6 @@ public:
 			start.x + orentation.direction.x * 1000.0f,
 			start.y + orentation.direction.y * 1000.0f
 		};
-
 		DrawLineEx(start, end, 2.0f, RED);
 	}
-
-
-
-
 };
-
-
