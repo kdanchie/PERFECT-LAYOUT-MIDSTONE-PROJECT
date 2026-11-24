@@ -95,7 +95,7 @@ public:
     
     std::string_view get_name() const override
     {
-        return "Scene Two Plus";
+        return "Scene Level Test";
     }
 
     //adjust the camera when the window is resized

@@ -7,7 +7,8 @@ LevelConfig GetLevel1Config(){
         5, 3,   //  Room Starting Point(col, row)
         15, 8,  //  Grid Size(cols, rows)
         {
-            
+            //                      (position) (funniture size)
+            // { Element, Category, col, row, spanCols, spanRows }
             { FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1 },
             { FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1 },
             { FengShuiElement::Water, Category::Rest,     8, 1, 2, 2 },
@@ -22,4 +23,28 @@ LevelConfig GetLevel1Config(){
     };
 
     return level1;
+}
+
+LevelConfig GetLevel2Config() {
+    LevelConfig level2 = {
+        "assets/maps/testmap.tmx",
+        "assets/maps/tileset.png",
+        5, 3,   //  Room Starting Point(col, row)
+        15, 8,  //  Grid Size(cols, rows)
+        {
+
+            { FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1 },
+            { FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1 },
+            { FengShuiElement::Water, Category::Rest,     8, 1, 2, 2 },
+            { FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2 },
+            { FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1 }
+        },
+        {
+            { 6, 7, CellType::Door },
+            { 7, 7, CellType::Door },
+            { 8, 7, CellType::Door }
+        }
+    };
+
+    return level2;
 }
