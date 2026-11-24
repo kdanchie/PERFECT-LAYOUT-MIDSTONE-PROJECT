@@ -3,6 +3,7 @@
 #include "Scene.h"
 #include "Furniture.h"
 #include "Collision.h"
+#include "Grid.h"
 #include <cmath> // need std::floor
 #include <algorithm> // need std::clamp
 #include <vector>
@@ -25,6 +26,8 @@ public:
     float offsetX = 0.0f;
     float offsetY = 0.0f;
 
+    std::vector<std::vector<GridCell>> cells;
+
     // Grid size setting (can be changed according to level)
     int gridCols;       // X-axis number of divisions
     int gridRows;       // Y-axis number of divisions
@@ -42,6 +45,8 @@ private:
 
 public:
     //void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
+    void InitialGrid(int cols, int rows);
+    bool IsPlacementValid(const GridFurniture& f, int targetCol, int targetRow);
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
 };

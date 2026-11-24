@@ -160,6 +160,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Interaction.cpp" />
+    <ClCompile Include="LevelConfig.cpp" />
     <ClCompile Include="LevelGenerator.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Collision.cpp" />
@@ -171,9 +172,11 @@
     <ClInclude Include="Grid.h" />
     <ClInclude Include="FengShuiTypes.h" />
     <ClInclude Include="Interaction.h" />
+    <ClInclude Include="LevelConfig.h" />
     <ClInclude Include="LevelGenerator.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneFour.h" />
+    <ClInclude Include="SceneLevelTest.h" />
     <ClInclude Include="SceneOne.h" />
     <ClInclude Include="SceneThree.h" />
     <ClInclude Include="SceneTwo.h" />

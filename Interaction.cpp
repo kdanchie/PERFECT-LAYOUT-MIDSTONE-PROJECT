@@ -22,6 +22,35 @@ bool Interaction::IsAreaOccupied(int targetCol, int targetRow, int spanCols, int
     return false;
 }
 
+void Interaction::InitialGrid(int cols, int rows){
+    gridCols = cols;
+    gridRows = rows;
+    cells.assign(rows, std::vector<GridCell>(cols));
+
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            cells[r][c].cellType = CellType::None;
+        }
+    }
+}
+
+bool Interaction::IsPlacementValid(const GridFurniture& f, int targetCol, int targetRow){
+    for (int row = targetRow; row < targetRow + f.spanRows; row++) {
+        for (int column = targetCol; column < targetCol + f.spanCols; column++) {
+            if (row < 0 || row >= gridRows || column < 0 || column >= gridCols) {
+                return false;
+            }
+
+            // Placement is prohibited if any of the occupied spaces is a door.
+            if (cells[row][column].cellType == CellType::Door) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
 void Interaction::HandleInput(Vector2 mousePos){
     float itemSize = gridPixel * 0.8f;
     float itemOffset = (gridPixel - itemSize) / 2.0f;
@@ -80,8 +109,9 @@ void Interaction::HandleInput(Vector2 mousePos){
             targetCol = std::clamp(targetCol, 0, gridCols - sCols);
             targetRow = std::clamp(targetRow, 0, gridRows - sRows);
 
-            // If the target grid is not occupied, update its logical location.
-            if (!IsAreaOccupied(targetCol, targetRow, sCols, sRows, draggedIndex)) {
+            // If the target grid is not occupied and placement is valid, update its logical location.
+            if (!IsAreaOccupied(targetCol, targetRow, sCols, sRows, draggedIndex) &&
+                IsPlacementValid(furnitures[draggedIndex], targetCol, targetRow)) {
                 furnitures[draggedIndex].col = targetCol;
                 furnitures[draggedIndex].row = targetRow;
             }
@@ -117,6 +147,20 @@ void Interaction::DrawGrid(){
     for (int i = 0; i <= gridRows; i++) {
         float lineY = startY + (i * gridPixel);
         DrawLine(startX, lineY, startX + gridTotalWidth, lineY, LIGHTGRAY);
+    }
+
+    for (int r = 0; r < (int)cells.size(); r++) {
+        for (int c = 0; c < (int)cells[r].size(); c++) {
+            if (cells[r][c].cellType == CellType::Door) {
+                Rectangle cellRec = {
+                    startX + c * gridPixel,
+                    startY + r * gridPixel,
+                    gridPixel,
+                    gridPixel
+                };
+                DrawRectangleRec(cellRec, Fade(RED, 0.35f));
+            }
+        }
     }
 
     // Draw all furniture and text

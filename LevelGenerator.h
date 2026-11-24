@@ -35,12 +35,12 @@ public:
     float GetTileHeight() const { return mapLoaded ? static_cast<float>(map.getTileSize().y) : 0.0f; }
 
     
-    static bool LoadLevelData(const std::string& filePath,
+    /*static bool LoadLevelData(const std::string& filePath,
         std::vector<std::vector<GridCell>>& outGrid,
-        std::vector<Furniture*>& outFurnitureList);
+        std::vector<Furniture*>& outFurnitureList);*/
 
 private:
     
-    static CellType MapIntToCellType(int typeCode);
-    static FengShuiElement MapStringToElement(const std::string& elementStr);
+    /*static CellType MapIntToCellType(int typeCode);
+    static FengShuiElement MapStringToElement(const std::string& elementStr);*/
 };

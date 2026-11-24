@@ -8,7 +8,7 @@ struct GridCell {
 
     // Grid's built-in properties
     FengShuiElement terrainElement; // The Five Elements of the Grid Itself
-    int cellType;                   // For example, 0 = empty space, 1 = window
+    CellType cellType = CellType::None;
 
     // Occupied status
     bool isOccupied;

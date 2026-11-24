@@ -10,7 +10,7 @@
 class SceneTwoPlus : public Scene
 {
 private:
-    LevelGenerator level; // 取代原本一堆地圖變數
+    LevelGenerator level; // 
     Camera2D camera{};
 
     //=======Grid Stuff========
