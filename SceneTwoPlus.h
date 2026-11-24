@@ -15,6 +15,7 @@ private:
 
     //=======Grid Stuff========
     Interaction interact{ 15, 8 };
+    int totalPoints = 0;
 
 public:
 
@@ -124,6 +125,14 @@ public:
         Vector2 mouseWorld = GetScreenToWorld2D(GetMousePosition(), camera);
 
         interact.HandleInput(mouseWorld);
+
+        std::vector<Furniture>levelFurniture;
+        for (int i = 0; i < 9; i++) {
+            levelFurniture.push_back(interact.furnitures[i].item);
+        }
+
+        totalPoints = COLLISION::FinalPoints(levelFurniture); 
+        
     }
 
 
@@ -133,6 +142,7 @@ public:
         if (!level.IsLoaded())
             return;
 
+        
         //apply the camera settings
         BeginMode2D(camera);
 
@@ -141,6 +151,10 @@ public:
         interact.DrawGrid();
 
         EndMode2D();
+        
+        if (IsKeyPressed(KEY_SPACE)) {
+            DrawText(TextFormat("The point total is %d", totalPoints), GetScreenWidth() / 2 - MeasureText("the point total is num", 20) / 2, 40 / 2 + 30, 20, BLACK);
+        }
     }
 };
 

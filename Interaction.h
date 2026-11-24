@@ -50,3 +50,20 @@ public:
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
 };
+
+
+
+class Timer {
+public:
+    enum class LevelState { Playing, Success, GameOver };
+    float timeRemaining;
+    Rectangle restartButton = { 280, 300, 240, 50 };
+
+
+
+
+
+
+
+};
+
