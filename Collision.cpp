@@ -50,7 +50,7 @@ namespace COLLISION {
 		
 			case FengShuiElement::Water:
 			case FengShuiElement::Metal:
-				return -100;
+				return -50;
 		default:
 			return 0;
 		}
@@ -64,7 +64,7 @@ namespace COLLISION {
 
 		case FengShuiElement::Earth:
 		case FengShuiElement::Metal:
-			return -100;
+			return -50;
 		default:
 			return 0;
 		}
@@ -79,7 +79,7 @@ namespace COLLISION {
 
 		case FengShuiElement::Fire:
 		case FengShuiElement::Wood:
-			return -100;
+			return -50;
 		default:
 			return 0;
 		}
@@ -94,7 +94,7 @@ namespace COLLISION {
 
 		case FengShuiElement::Earth:
 		case FengShuiElement::Fire:
-			return -100;
+			return -50;
 		default:
 			return 0;
 		}
@@ -109,7 +109,7 @@ namespace COLLISION {
 
 		case FengShuiElement::Water:
 		case FengShuiElement::Wood:
-			return -100;
+			return -50;
 		default:
 			return 0;
 		}

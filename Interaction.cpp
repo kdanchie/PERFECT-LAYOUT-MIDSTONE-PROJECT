@@ -104,6 +104,21 @@ void Interaction::HandleInput(Vector2 mousePos){
             //COLLISION::updatePoints(furnitures[draggedIndex].item, );
             furnitures[draggedIndex].item.points += 50;
 
+            
+            if (furnitures[draggedIndex].spanRows = 1) {
+                for (int row = -1; row < 2; row++) {
+                    for (int col = -1; col < 2; col++) {
+                        
+
+
+
+                    }
+
+
+
+                }
+            }
+
             draggedIndex = -1;
         }
     }
