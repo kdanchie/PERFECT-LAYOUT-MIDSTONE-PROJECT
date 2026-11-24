@@ -1,4 +1,4 @@
-#if 0
+
 #pragma once
 #include "Scene.h"
 #include "Furniture.h"
@@ -12,8 +12,8 @@ public:
 	Rectangle boxA, boxB, hitboxB;
 	int screenUpperLimit = 40;
 	bool collision = false;
-	Furniture newBox = Furniture(Attribute::Water, Category::Electric, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
-	Furniture staticBox = Furniture(Attribute::Water, Category::Plant, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture newBox = Furniture(FengShuiElement::Water, Category::Electric, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
+	Furniture staticBox = Furniture(FengShuiElement::Water, Category::Plant, GetScreenWidth() / 2.0f - 30, GetScreenHeight() / 2.0f - 30, 60, 60);
 	Furniture* selectedFurniture = nullptr;
 	Furniture* draggedFurniture = nullptr;
 	Vector2 dragOffset = { 0.0f, 0.0f };
@@ -249,4 +249,3 @@ struct SceneOneFactory : public SceneFactory
 	std::unique_ptr<Scene> create() override { return std::make_unique<SceneOne>(); }
 
 };
-#endif

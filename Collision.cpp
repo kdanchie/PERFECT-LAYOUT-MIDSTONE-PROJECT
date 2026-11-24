@@ -18,27 +18,106 @@ namespace COLLISION {
 		}
 	}
 
-	void updatePoints(const Furniture& a, const Furniture& b) {
-		//if (CheckCollisionRecs(a.hitbox, b.hitbox)) {
-		//	switch(a.attribute)
-		//		case 1:
-		//	//	a.AddPoints(fireUpdate(a, b));
-		//
-		//
-		//
-		//
-		//
-		//}
+	void updatePoints(Furniture& a, const Furniture& b) {
+		if (CheckCollisionRecs(a.hitbox, b.hitbox)) {
+			switch (a.element) {
+			case FengShuiElement::Fire:
+				a.AddPoints(fireUpdate(a, b));
+				break;
+			case FengShuiElement::Wood:
+				a.AddPoints(woodUpdate(a, b));
+				break;
+			case FengShuiElement::Metal:
+				a.AddPoints(metalUpdate(a, b));
+				break;
+			case FengShuiElement::Water:
+				a.AddPoints(waterUpdate(a, b));
+				break;
+			case FengShuiElement::Earth:
+				a.AddPoints(waterUpdate(a, b));
+				break;
+			}
+
+		}
 	}
+
 	int fireUpdate(const Furniture& a, const Furniture& b){
 		switch (b.element) {
-		case FengShuiElement::Earth:
-			return 100;
 
+			case FengShuiElement::Earth:
+			case FengShuiElement::Wood:
+				return 100;
+		
+			case FengShuiElement::Water:
+			case FengShuiElement::Metal:
+				return -100;
 		default:
 			return 0;
 		}
 	}
+	int woodUpdate(const Furniture& a, const Furniture& b){
+		switch (b.element) {
+
+		case FengShuiElement::Fire:
+		case FengShuiElement::Water:
+			return 100;
+
+		case FengShuiElement::Earth:
+		case FengShuiElement::Metal:
+			return -100;
+		default:
+			return 0;
+		}
+	}
+
+	int metalUpdate(const Furniture& a, const Furniture& b){
+		switch (b.element) {
+
+		case FengShuiElement::Earth:
+		case FengShuiElement::Water:
+			return 100;
+
+		case FengShuiElement::Fire:
+		case FengShuiElement::Wood:
+			return -100;
+		default:
+			return 0;
+		}
+	}
+
+	int waterUpdate(const Furniture& a, const Furniture& b){
+		switch (b.element) {
+
+		case FengShuiElement::Metal:
+		case FengShuiElement::Wood:
+			return 100;
+
+		case FengShuiElement::Earth:
+		case FengShuiElement::Fire:
+			return -100;
+		default:
+			return 0;
+		}
+	}
+
+	int earthUpdate(const Furniture& a, const Furniture& b){
+		switch (b.element) {
+
+		case FengShuiElement::Metal:
+		case FengShuiElement::Earth:
+			return 100;
+
+		case FengShuiElement::Water:
+		case FengShuiElement::Wood:
+			return -100;
+		default:
+			return 0;
+		}
+	}
+
+
+
+
 	int FinalPoints(std::vector<Furniture> levelItems){
 		int points = 0;
 

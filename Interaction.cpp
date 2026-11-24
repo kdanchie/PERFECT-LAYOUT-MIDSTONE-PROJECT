@@ -33,6 +33,7 @@ void Interaction::HandleInput(Vector2 mousePos){
                 draggedIndex = i;
                 offsetX = mousePos.x - furnitures[i].item.object.x;
                 offsetY = mousePos.y - furnitures[i].item.object.y;
+
                 break;
             }
         }
@@ -92,13 +93,16 @@ void Interaction::HandleInput(Vector2 mousePos){
             // Hitbox is updated synchronously to ensure consistent judgment.
             float actualWidth = (sCols * gridPixel) - (itemOffset * 2.0f);
             float actualHeight = (sRows * gridPixel) - (itemOffset * 2.0f);
-            float hitboxPadding = gridPixel * 0.8f * 0.25f;
+            float hitboxPadding = gridPixel * 1.5f * 0.25f;
             float hitboxOffset = hitboxPadding / 2.0f;
 
             furnitures[draggedIndex].item.hitbox.width = actualWidth + hitboxPadding;
             furnitures[draggedIndex].item.hitbox.height = actualHeight + hitboxPadding;
             furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
             furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
+
+            //COLLISION::updatePoints(furnitures[draggedIndex].item, );
+            furnitures[draggedIndex].item.points += 50;
 
             draggedIndex = -1;
         }

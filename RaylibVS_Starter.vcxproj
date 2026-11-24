@@ -178,6 +178,7 @@
     <ClInclude Include="SceneThree.h" />
     <ClInclude Include="SceneTwo.h" />
     <ClInclude Include="SceneTwoPlus.h" />
+    <ClInclude Include="Timer.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="vcpkg.json" />
