@@ -45,6 +45,7 @@ private:
 
 public:
     //void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
+    
     void InitialGrid(int cols, int rows);
     bool IsPlacementValid(const GridFurniture& f, int targetCol, int targetRow);
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.

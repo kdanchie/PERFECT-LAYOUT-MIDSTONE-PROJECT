@@ -97,6 +97,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\GamePlay;$(ProjectDir)Source\Level;$(ProjectDir)Source\Scenes</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -115,6 +116,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\GamePlay;$(ProjectDir)Source\Level;$(ProjectDir)Source\Scenes</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -131,6 +133,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\GamePlay;$(ProjectDir)Source\Level;$(ProjectDir)Source\Scenes</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -149,6 +152,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\GamePlay;$(ProjectDir)Source\Level;$(ProjectDir)Source\Scenes</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -159,32 +163,96 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Interaction.cpp" />
-    <ClCompile Include="LevelConfig.cpp" />
-    <ClCompile Include="LevelGenerator.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="Collision.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Collision.h" />
-    <ClInclude Include="Furniture.h" />
-    <ClInclude Include="Game.h" />
-    <ClInclude Include="Grid.h" />
-    <ClInclude Include="FengShuiTypes.h" />
-    <ClInclude Include="Interaction.h" />
-    <ClInclude Include="LevelConfig.h" />
-    <ClInclude Include="LevelGenerator.h" />
-    <ClInclude Include="Scene.h" />
-    <ClInclude Include="SceneFour.h" />
-    <ClInclude Include="SceneLevelTest.h" />
-    <ClInclude Include="SceneOne.h" />
-    <ClInclude Include="SceneThree.h" />
-    <ClInclude Include="SceneTwo.h" />
-    <ClInclude Include="SceneTwoPlus.h" />
-    <ClInclude Include="Timer.h" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="vcpkg.json" />
+    <None Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Types.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Core\Collision.cpp" />
+    <ClCompile Include="Source\GamePlay\Interaction.cpp" />
+    <ClCompile Include="Source\Level\LevelConfig.cpp" />
+    <ClCompile Include="Source\Level\LevelGenerator.cpp" />
+    <ClCompile Include="Source\main.cpp" />
+    <ClCompile Include="vcpkg_installed\x64-windows\x64-windows\include\stb_vorbis.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Core\Collision.h" />
+    <ClInclude Include="Source\Core\Game.h" />
+    <ClInclude Include="Source\Core\Timer.h" />
+    <ClInclude Include="Source\GamePlay\FengShuiTypes.h" />
+    <ClInclude Include="Source\GamePlay\Furniture.h" />
+    <ClInclude Include="Source\GamePlay\Grid.h" />
+    <ClInclude Include="Source\GamePlay\Interaction.h" />
+    <ClInclude Include="Source\Level\LevelConfig.h" />
+    <ClInclude Include="Source\Level\LevelGenerator.h" />
+    <ClInclude Include="Source\Scenes\Scene.h" />
+    <ClInclude Include="Source\Scenes\SceneFour.h" />
+    <ClInclude Include="Source\Scenes\SceneLevelTest.h" />
+    <ClInclude Include="Source\Scenes\SceneOne.h" />
+    <ClInclude Include="Source\Scenes\SceneThree.h" />
+    <ClInclude Include="Source\Scenes\SceneTwo.h" />
+    <ClInclude Include="Source\Scenes\SceneTwoPlus.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\cgltf.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\cgltf_write.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\dirent.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\dr_flac.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\dr_mp3.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\dr_wav.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\GLFW\glfw3.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\GLFW\glfw3native.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\miniaudio.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\mmx\json.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\mmx\sched.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\mmx\sdefl.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\mmx\sinfl.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\mmx\web.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\nanosvg\nanosvg.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\nanosvg\nanosvgrast.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\pugiconfig.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\pugixml.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\qoi.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\raylib.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\raymath.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\rlgl.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_connected_components.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_c_lexer.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_divide.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_ds.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_dxt.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_easy_font.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_herringbone_wang_tile.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_hexwave.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_image.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_image_resize2.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_image_write.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_include.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_leakcheck.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_perlin.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_rect_pack.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_sprintf.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_textedit.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_tilemap_editor.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_truetype.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\stb_voxel_render.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Config.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\detail\Android.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\detail\Log.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\FreeFuncs.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\ImageLayer.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Layer.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\LayerGroup.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Map.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Object.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\ObjectGroup.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\ObjectTypes.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Property.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\TileLayer.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Tileset.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\tmxlite\Types.hpp" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\zconf.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\zdict.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\zlib.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\zstd.h" />
+    <ClInclude Include="vcpkg_installed\x64-windows\x64-windows\include\zstd_errors.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,6 +1,6 @@
 #include "Interaction.h"
 
-Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) {}
+Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) { InitialGrid(cols, rows); }
 
 bool Interaction::IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex){
     for (int i = 0; i < furnitures.size(); i++) {
@@ -21,6 +21,8 @@ bool Interaction::IsAreaOccupied(int targetCol, int targetRow, int spanCols, int
     }
     return false;
 }
+
+
 
 void Interaction::InitialGrid(int cols, int rows){
     gridCols = cols;
