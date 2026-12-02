@@ -7,6 +7,7 @@
 
 // Generation Settings for Individual Furniture Items
 struct FurnitureSpawnData {
+    std::string name = "Furniture";
     FengShuiElement element;
     Category category;
     int col, row;           // Initial Position

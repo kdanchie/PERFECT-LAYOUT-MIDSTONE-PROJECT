@@ -3,6 +3,7 @@
 #include "Scene.h"
 #include "Furniture.h"
 #include "Collision.h"
+#include "Timer.h"
 
 class SceneOne : public Scene{
 
@@ -24,7 +25,6 @@ public:
 	bool newBoxInRoom = false;
 	bool staticBoxInRoom = false;
 	LevelState levelState = LevelState::Playing;
-	float timeRemaining = 20.0f;
 	Rectangle restartButton = { 280, 300, 240, 50 };
 
 	SceneOne() {
@@ -68,7 +68,7 @@ public:
 		draggedFurniture = nullptr;
 		newBox.rotation = 0.0f;
 		staticBox.rotation = 0.0f;
-		timeRemaining = 20.0f;
+		levelTimer.Reset();
 		levelState = LevelState::Playing;
 	}
 
@@ -84,11 +84,10 @@ public:
 			return;
 		}
 
-		timeRemaining -= dt;
+		levelTimer.Update(dt);
 		// Check if the timer has reached zero, also prevents timer from going negative zero and sets the level state to GameOver, also clears the selected and dragged furniture pointers.
-		if (timeRemaining <= 0.0f) {
-			timeRemaining = 0.0f;
-			levelState = LevelState::GameOver; 
+		if (levelTimer.IsFinished()) {
+			levelState = LevelState::GameOver;
 			selectedFurniture = nullptr;
 			draggedFurniture = nullptr;
 			return;
@@ -184,7 +183,7 @@ public:
 	{
 		ClearBackground(RAYWHITE);
 
-		DrawText(TextFormat("Time remaining: %03.0f", timeRemaining), 10, 10, 20, BLACK);
+		DrawText(TextFormat("Time remaining: %03.0f", levelTimer.GetRemainingTime()), 10, 10, 20, BLACK);
 		DrawText("Welcome to Perfect Layout!", 200, 200, 20, LIGHTGRAY);
 		// Draws the inventory panel background.
 		DrawRectangleRec(placementArea, Fade(LIGHTGRAY, 0.35f));
@@ -242,6 +241,9 @@ public:
 		//	DrawText("COLLISION!", GetScreenWidth() / 2 - MeasureText("COLLISION!", 20) / 2, screenUpperLimit / 2 - 10, 20, BLACK);
 		//}
 	}
+
+private:
+	Timer levelTimer{ 20.0f };
 };
 
 struct SceneOneFactory : public SceneFactory

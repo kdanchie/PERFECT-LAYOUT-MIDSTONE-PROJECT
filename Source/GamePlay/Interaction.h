@@ -10,11 +10,13 @@
 
 // Used to remember which "cell" the furniture was placed in.
 struct GridFurniture {
+    std::string name = "Furniture";
     Furniture item;
     int col = 0;
     int row = 0;
     int spanCols = 1;
     int spanRows = 1;
+    bool inRoom = false; // false = Still in the storage box; true = Already moved into the room
 };
 
 class Interaction {
@@ -51,20 +53,3 @@ public:
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
 };
-
-
-
-class Timer {
-public:
-    enum class LevelState { Playing, Success, GameOver };
-    float timeRemaining;
-    Rectangle restartButton = { 280, 300, 240, 50 };
-
-
-
-
-
-
-
-};
-

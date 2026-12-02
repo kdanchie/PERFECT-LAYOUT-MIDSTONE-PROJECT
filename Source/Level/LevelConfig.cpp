@@ -9,11 +9,11 @@ LevelConfig GetLevel1Config(){
         {
             //                      (position) (funniture size)
             // { Element, Category, col, row, spanCols, spanRows }
-            { FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1 },
-            { FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1 },
-            { FengShuiElement::Water, Category::Rest,     8, 1, 2, 2 },
-            { FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2 },
-            { FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1 }
+            { "Irys", FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1},
+            { "Lamp", FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1},
+            { "Bed", FengShuiElement::Water, Category::Rest,     8, 1, 2, 2},
+            { "Closet", FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2},
+            { "TV", FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1}
         },
         {
             { 6, 7, CellType::Door },
@@ -33,11 +33,11 @@ LevelConfig GetLevel2Config() {
         15, 8,  //  Grid Size(cols, rows)
         {
 
-            { FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1 },
-            { FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1 },
-            { FengShuiElement::Water, Category::Rest,     8, 1, 2, 2 },
-            { FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2 },
-            { FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1 }
+            { "Irys", FengShuiElement::Wood,  Category::Plant,    1, 1, 1, 1},
+            { "Lamp", FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1},
+            { "Bed", FengShuiElement::Water, Category::Rest,     8, 1, 2, 2},
+            { "Closet", FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2},
+            { "TV", FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1}
         },
         {
             { 6, 7, CellType::Door },
