@@ -78,7 +78,7 @@ void Interaction::HandleInput(Vector2 mousePos){
 
         //Update Hitbox coordinates, make collision detection able to catch
         float itemSize = gridPixel * 0.8f;
-        float hitboxPadding = itemSize * 0.25f;
+        float hitboxPadding = itemSize * 0.1f;
         float hitboxOffset = hitboxPadding / 2.0f;
         furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
         furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
@@ -120,24 +120,23 @@ void Interaction::HandleInput(Vector2 mousePos){
             }
 
             // Forces entity coordinates to be updated to the latest mesh alignment position (if the target mesh is occupied, it will automatically revert to the original col/row coordinates).
-            furnitures[draggedIndex].item.object.x = startX + (furnitures[draggedIndex].col * gridPixel) + itemOffset;
-            furnitures[draggedIndex].item.object.y = startY + (furnitures[draggedIndex].row * gridPixel) + itemOffset;
+            auto& f = furnitures[draggedIndex];
+            f.item.object.x = startX + (f.col * gridPixel) + itemOffset;
+            f.item.object.y = startY + (f.row * gridPixel) + itemOffset;
             // Hitbox is updated synchronously to ensure consistent judgment.
-            float actualWidth = (sCols * gridPixel) - (itemOffset * 2.0f);
-            float actualHeight = (sRows * gridPixel) - (itemOffset * 2.0f);
-            float hitboxPadding = gridPixel * 1.5f * 0.25f;
+            float itemSize = gridPixel * 0.8f;
+            float hitboxPadding = itemSize * 0.1f;
             float hitboxOffset = hitboxPadding / 2.0f;
 
-            furnitures[draggedIndex].item.hitbox.width = actualWidth + hitboxPadding;
-            furnitures[draggedIndex].item.hitbox.height = actualHeight + hitboxPadding;
-            furnitures[draggedIndex].item.hitbox.x = furnitures[draggedIndex].item.object.x - hitboxOffset;
-            furnitures[draggedIndex].item.hitbox.y = furnitures[draggedIndex].item.object.y - hitboxOffset;
+            f.item.hitbox.width = f.item.object.width + hitboxPadding;
+            f.item.hitbox.height = f.item.object.height + hitboxPadding;
+            f.item.hitbox.x = f.item.object.x - hitboxOffset;
+            f.item.hitbox.y = f.item.object.y - hitboxOffset;
 
             //COLLISION::updatePoints(furnitures[draggedIndex].item, );
             furnitures[draggedIndex].item.points += 50;
-
-            
-            if (furnitures[draggedIndex].spanRows = 1) {
+                        
+            /*if (furnitures[draggedIndex].spanRows == 1) {
                 for (int row = -1; row < 2; row++) {
                     for (int col = -1; col < 2; col++) {
                         
@@ -149,7 +148,7 @@ void Interaction::HandleInput(Vector2 mousePos){
 
 
                 }
-            }
+            }*/
 
             draggedIndex = -1;
         }
