@@ -135,20 +135,26 @@ void Interaction::HandleInput(Vector2 mousePos){
 
             //COLLISION::updatePoints(furnitures[draggedIndex].item, );
             furnitures[draggedIndex].item.points += 50;
-                        
-            /*if (furnitures[draggedIndex].spanRows == 1) {
-                for (int row = -1; row < 2; row++) {
-                    for (int col = -1; col < 2; col++) {
-                        
+            for (int r = f.row - 1; r <= f.row + f.spanRows; r++) {
+                for (int c = f.col - 1; c <= f.col + f.spanCols; c++) {
+                    // Skip squares that extend beyond the room boundaries.
+                    if (r < 0 || r >= gridRows || c < 0 || c >= gridCols) continue;
+
+                    // Skip the squares occupied by furniture and look only at the surrounding ring.
+                    bool isSelf = (r >= f.row && r < f.row + f.spanRows) &&
+                        (c >= f.col && c < f.col + f.spanCols);
+                    if (isSelf) continue;
+                    // skip the four diagonal corners
+                    bool isTopOrBottom = (r == f.row - 1 || r == f.row + f.spanRows);
+                    bool isLeftOrRight = (c == f.col - 1 || c == f.col + f.spanCols);
+                    if (isTopOrBottom && isLeftOrRight) continue;
 
 
-
-                    }
-
+                    // Check for other furniture or doors at (c, r) to adjust the score.
 
 
                 }
-            }*/
+            }
 
             draggedIndex = -1;
         }
