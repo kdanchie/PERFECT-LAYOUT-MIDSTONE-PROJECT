@@ -21,6 +21,8 @@ public:
     void resize(int width, int height) override;
     void update(float time, float dt) override;
     void render() override;
+    int totalPoints = 0;
+   
 
 private:
     LevelGenerator level;

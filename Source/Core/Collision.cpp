@@ -52,7 +52,7 @@ namespace COLLISION {
 			case FengShuiElement::Metal:
 				return -50;
 		default:
-			return 0;
+			return a.points;
 		}
 	}
 	int woodUpdate(const Furniture& a, const Furniture& b){
@@ -66,7 +66,7 @@ namespace COLLISION {
 		case FengShuiElement::Metal:
 			return -50;
 		default:
-			return 0;
+			return a.points;
 		}
 	}
 
@@ -81,7 +81,7 @@ namespace COLLISION {
 		case FengShuiElement::Wood:
 			return -50;
 		default:
-			return 0;
+			return a.points;
 		}
 	}
 
@@ -96,7 +96,7 @@ namespace COLLISION {
 		case FengShuiElement::Fire:
 			return -50;
 		default:
-			return 0;
+			return a.points;
 		}
 	}
 
@@ -111,7 +111,7 @@ namespace COLLISION {
 		case FengShuiElement::Wood:
 			return -50;
 		default:
-			return 0;
+			return a.points;
 		}
 	}
 

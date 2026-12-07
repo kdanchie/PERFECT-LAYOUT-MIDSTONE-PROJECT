@@ -194,14 +194,24 @@ void SceneTestLevel::render(){
     
     DrawInventoryUI();
     if (levelState != LevelState::Playing) {
+
+        //POINT CALCULATION FUNCTIONS. GETS CALLED WHEN THE LEVEL ENDS.
+        std::vector<Furniture>levelFurniture;                           //puts everything in the level into a vector
+        for (int i = 0; i < interact.furnitures.size(); i++) {          
+            levelFurniture.push_back(interact.furnitures[i].item);
+        }
+        totalPoints = COLLISION::FinalPoints(levelFurniture);           //sets total points to sum of furniture points
+
         DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.65f));
 
         if (levelState == LevelState::Success) {
             DrawText("LEVEL COMPLETE!", 250, 170, 30, GREEN);
         }
         else {
+
             DrawText("GAME OVER", 300, 170, 30, RED);
             DrawText("Time ran out!", 320, 230, 20, WHITE);
+            DrawText(TextFormat("The point total is %d", totalPoints), GetScreenWidth() / 2 - MeasureText("the point total is ___", 20) / 2, 260, 20, BLACK);
         }
 
         DrawRectangleRec(restartButton, RAYWHITE);
