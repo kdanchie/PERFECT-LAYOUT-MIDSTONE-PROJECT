@@ -5,7 +5,6 @@
 
 namespace COLLISION {
 
-
 	bool detection(const Furniture& a, const Furniture& b);
 	void info(const Furniture& a, const Furniture& b, int screenLimit);
 	void updatePoints(Furniture& a, const Furniture& b);

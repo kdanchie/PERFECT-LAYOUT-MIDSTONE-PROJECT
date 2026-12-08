@@ -28,10 +28,11 @@ private:
     LevelGenerator level;
     LevelConfig currentConfig;
     Camera2D camera{};
-    Timer levelTimer{ 15.0f };
+    Timer levelTimer{ 30.0f };
     LevelState levelState = LevelState::Playing;
     Rectangle restartButton = { 280, 300, 240, 50 };
     Rectangle inventoryPanel = { 680, 70, 110, 300 };
+    float inventoryScroll = 0.0f; // Control storage compartment scrolling
 
     //=======Grid Stuff========
     Interaction interact{ 1, 1 };
@@ -40,6 +41,7 @@ private:
     void ResetLevel();
     void DrawInventoryUI();
     void UpdateInventoryUI(Vector2 mousePos);
+    void CalculateFinalPoints();
 };
 
 struct SceneTestLevelFactory : public SceneFactory{

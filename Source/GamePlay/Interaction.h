@@ -1,11 +1,10 @@
 #pragma once
 #include "raylib.h"
-#include "Scene.h"
 #include "Furniture.h"
 #include "Collision.h"
 #include "Grid.h"
 #include <cmath> // need std::floor
-#include <algorithm> // need std::clamp
+#include <algorithm> // need std::clamp and std::find
 #include <vector>
 
 // Used to remember which "cell" the furniture was placed in.
@@ -23,8 +22,12 @@ class Interaction {
 public: 
     int screenUpperLimit = 40;
 
+    int totalScore = 0;
+    void RecalculateScores();
+
     std::vector<GridFurniture> furnitures;  // An array storing all furniture on a grid
     int draggedIndex = -1;                  // Record the index of the furniture currently being dragged (-1 means none).
+    bool draggedFromInventory = false;      // Record whether it was dragged out of the storage box.
     float offsetX = 0.0f;
     float offsetY = 0.0f;
 
@@ -43,13 +46,12 @@ public:
     bool IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex = -1);
 
 private:
-    //void UpdateGridMetrics();
+    void DrawSingleFurniture(const GridFurniture& f);
 
 public:
-    //void RefreshScreenLayout();              // Recalculate all coordinates when the window size changes.
-    
     void InitialGrid(int cols, int rows);
     bool IsPlacementValid(const GridFurniture& f, int targetCol, int targetRow);
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
+    void DrawDraggedFurniture();
 };
