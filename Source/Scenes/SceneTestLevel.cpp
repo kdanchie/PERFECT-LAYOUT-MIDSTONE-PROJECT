@@ -1,4 +1,5 @@
 #include "SceneTestLevel.h"
+#include "Feedback.h"
 
 SceneTestLevel::SceneTestLevel() {
     LoadFromConfig(GetLevel1Config());
@@ -171,10 +172,29 @@ void SceneTestLevel::update(float time, float dt){
 
     UpdateInventoryUI(mouseWorld);
 
+    const PlacementFeedbackEvent feedback = interact.TakeFeedback();
+    if (feedback.type == PlacementFeedback::Positive) {
+        GetFeedback().Positive();
+    } else if (feedback.type == PlacementFeedback::Negative) {
+        GetFeedback().Negative();
+    }
+
+    bool allFurniturePlaced = !interact.furnitures.empty();
+    for (const GridFurniture& furniture : interact.furnitures) {
+        allFurniturePlaced = allFurniturePlaced && furniture.inRoom;
+    }
+    if (allFurniturePlaced) {
+        levelState = LevelState::Success;
+        interact.draggedIndex = -1;
+        GetFeedback().Success();
+        return;
+    }
+
     levelTimer.Update(dt);
     if (levelTimer.IsFinished()) {
         levelState = LevelState::GameOver;
         interact.draggedIndex = -1; // Automatically release the furniture being dragged when the time is up.
+        GetFeedback().Failure();
         return;
     }
 }

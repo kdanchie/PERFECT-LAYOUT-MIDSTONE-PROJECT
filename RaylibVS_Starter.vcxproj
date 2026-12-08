@@ -177,6 +177,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Core\Collision.h" />
+    <ClInclude Include="Source\Core\Feedback.h" />
     <ClInclude Include="Source\Core\Game.h" />
     <ClInclude Include="Source\Core\Timer.h" />
     <ClInclude Include="Source\GamePlay\FengShuiTypes.h" />
