@@ -1,4 +1,5 @@
 #include "SceneTestLevel.h"
+#include "Feedback.h"
 
 SceneTestLevel::SceneTestLevel() {
     LoadFromConfig(GetLevel1Config());
@@ -250,6 +251,14 @@ void SceneTestLevel::update(float time, float dt){
     // Next, handle the rollers on the storage bins and the pull-out furniture.
     UpdateInventoryUI(mouseWorld);
 
+    const PlacementFeedbackEvent feedback = interact.TakeFeedback();
+    if (feedback.type == PlacementFeedback::Positive) {
+        GetFeedback().Positive();
+    }
+    else if (feedback.type == PlacementFeedback::Negative) {
+        GetFeedback().Negative();
+    }
+
     bool allFurniturePlaced = true;
     for (int i = 0; i < (int)interact.furnitures.size(); i++) {
         if (!interact.furnitures[i].inRoom) {
@@ -270,6 +279,7 @@ void SceneTestLevel::update(float time, float dt){
         levelState = LevelState::GameOver;
         interact.draggedIndex = -1; // Automatically release the furniture being dragged when the time is up.
         CalculateFinalPoints();
+        GetFeedback().Failure();
         return;
     }
 }

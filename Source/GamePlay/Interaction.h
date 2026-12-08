@@ -18,6 +18,14 @@ struct GridFurniture {
     bool inRoom = false; // false = Still in the storage box; true = Already moved into the room
 };
 
+// Defines the different types of feedback that can happen when placing furniture.
+enum class PlacementFeedback { None, Positive, Negative };
+// Stores information about a furniture placement feedback event.
+struct PlacementFeedbackEvent {
+    PlacementFeedback type = PlacementFeedback::None;
+    FengShuiElement element = FengShuiElement::None;
+};
+
 class Interaction {
 public: 
     int screenUpperLimit = 40;
@@ -43,6 +51,12 @@ public:
     float startX = 0.0f;
     float startY = 0.0f;
 
+    // Stores the current furniture placement feedback information.
+    PlacementFeedbackEvent feedbackEvent{};
+    Vector2 feedbackPosition{};
+    float feedbackTimer = 0.0f;
+    bool feedbackPending = false;
+
     bool IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex = -1);
 
 private:
@@ -54,4 +68,6 @@ public:
     void HandleInput(Vector2 mousePos); // Handling mouse clicks, drags, releases, and grid alignment.
     void DrawGrid();                         // The logic for handling all line drawing and furniture drawing
     void DrawDraggedFurniture();
+    PlacementFeedbackEvent TakeFeedback();
+
 };
