@@ -54,6 +54,7 @@ struct LevelConfig
     std::vector<SpecialCellData> specialCells;
 
     bool loaded = false;
+    int targetScore = 1200;
 };
 
 LevelConfig GetLevel1Config();
