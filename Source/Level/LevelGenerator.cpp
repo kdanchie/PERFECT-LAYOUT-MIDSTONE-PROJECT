@@ -109,3 +109,20 @@ void LevelGenerator::Draw() const
         }
     }
 }
+
+
+
+
+//bool LevelGenerator::LoadLevelData(const std::string& filePath, std::vector<std::vector<GridCell>>& outGrid, std::vector<Furniture*>& outFurnitureList){
+//	
+//	return false;
+//}
+//CellType LevelGenerator::MapIntToCellType(int typeCode){
+//
+//	return CellType();
+//}
+//
+//FengShuiElement LevelGenerator::MapStringToElement(const std::string& elementStr){
+//
+//	return FengShuiElement();
+//}
