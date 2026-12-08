@@ -5,7 +5,6 @@
 #include "Furniture.h"
 #include "Interaction.h"
 #include "LevelGenerator.h"
-#include "Feedback.h"
 
 
 class SceneTwoPlus : public Scene
@@ -126,13 +125,6 @@ public:
         Vector2 mouseWorld = GetScreenToWorld2D(GetMousePosition(), camera);
 
         interact.HandleInput(mouseWorld);
-
-        const PlacementFeedbackEvent feedback = interact.TakeFeedback();
-        if (feedback.type == PlacementFeedback::Positive) {
-            GetFeedback().Positive();
-        } else if (feedback.type == PlacementFeedback::Negative) {
-            GetFeedback().Negative();
-        }
 
         std::vector<Furniture>levelFurniture;
         for (int i = 0; i < 9; i++) {

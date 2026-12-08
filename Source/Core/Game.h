@@ -7,7 +7,6 @@
 #include "SceneThree.h"
 #include "SceneFour.h"
 #include "SceneTestLevel.h"
-#include "Feedback.h"
 
 extern std::string_view PROJECT_NAME = "Hello Raylib";
 extern float PPM = 10.0f; // Pixel Per Meter
@@ -22,7 +21,6 @@ public:
 	{
 		SetWindowState(FLAG_WINDOW_RESIZABLE);
 		InitWindow(WIDTH, HEIGHT, PROJECT_NAME.data());
-		GetFeedback().Initialize();
 		SetTargetFPS(60);
 
 		scene_manager = std::make_unique<SceneManager>();
@@ -37,7 +35,6 @@ public:
 
 	~Game()
 	{
-		GetFeedback().Shutdown();
 		CloseWindow();
 	}
 
