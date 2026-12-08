@@ -71,8 +71,9 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
 
         interact.furnitures.push_back(gf);
     }
-    //fit the map to the screen
-    resize(GetScreenWidth(), GetScreenHeight());
+    
+    resize(GetScreenWidth(), GetScreenHeight());// Fit the map to the screen
+    interact.RecalculateScores();               // Ensure that the initial score and furniture points are both reset to zero.
 }
 
 void SceneTestLevel::ResetLevel() {
@@ -189,7 +190,9 @@ void SceneTestLevel::UpdateInventoryUI(Vector2 mousePos) {
 void SceneTestLevel::CalculateFinalPoints(){                   //POINT CALCULATION FUNCTIONS. GETS CALLED WHEN THE LEVEL ENDS.
     std::vector<Furniture>levelFurniture;                      //puts everything in the level into a vector
     for (int i = 0; i < interact.furnitures.size(); i++) {
-        levelFurniture.push_back(interact.furnitures[i].item);
+        if (interact.furnitures[i].inRoom) {
+            levelFurniture.push_back(interact.furnitures[i].item);
+        }
     }
     totalPoints = COLLISION::FinalPoints(levelFurniture);      //sets total points to sum of furniture points
 }
@@ -284,33 +287,7 @@ void SceneTestLevel::render(){
     BeginMode2D(camera);
     level.Draw();
     interact.DrawGrid();
-    
     DrawInventoryUI();
-    if (levelState != LevelState::Playing) {
-
-        DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.65f));
-
-        if (levelState == LevelState::Success) {
-            DrawText("LEVEL COMPLETE!", 250, 170, 30, GREEN);
-        }
-        else {
-            DrawText("GAME OVER", 300, 170, 30, RED);
-            DrawText("Time ran out!", 320, 230, 20, WHITE);
-        }
-
-        const char* scoreText = TextFormat("Your point is %d", totalPoints);
-        DrawText(scoreText, GetScreenWidth() / 2 - MeasureText(scoreText, 20) / 2, 260, 20, WHITE);
-
-        DrawRectangleRec(restartButton, RAYWHITE);
-        DrawRectangleLinesEx(restartButton, 2, DARKGRAY);
-        DrawText("Restart level", (int)restartButton.x + 50, (int)restartButton.y + 15, 20, BLACK);
-    }
-    interact.DrawDraggedFurniture();
-    EndMode2D();
-
-    // Calculate the remaining impurity ratio (1.0 = completely full, 0.0 = fully purified/zero)
-    float progress = (float)interact.totalScore / (float)currentConfig.targetScore;
-    float impurityRatio = std::clamp(1.0f - progress, 0.0f, 1.0f);
     Rectangle barBg = { 150, 12, 200, 18 };
     Rectangle barFill = { barBg.x, barBg.y, barBg.width * displayImpurity, barBg.height };
     // Paint the base color (cleansed empty slots)
@@ -322,6 +299,36 @@ void SceneTestLevel::render(){
     DrawText(TextFormat("Impurity: %.0f%%", displayImpurity * 100.0f), (int)barBg.x + 210, 12, 18, BLACK);
 
     DrawText(TextFormat("Time: %03.0f", levelTimer.GetRemainingTime()), 10, 10, 20, BLACK);
+
+    if (levelState != LevelState::Playing) {
+
+        Vector2 topLeft = GetScreenToWorld2D({ 0.0f, 0.0f }, camera);
+        Vector2 bottomRight = GetScreenToWorld2D({ (float)GetScreenWidth(), (float)GetScreenHeight() }, camera);
+
+        DrawRectangleRec(
+            { topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y },
+            Fade(BLACK, 0.65f)
+        );
+
+        if (levelState == LevelState::Success) {
+            DrawText("LEVEL COMPLETE!", 250, 170, 30, GREEN);
+        }
+        else {
+            DrawText("GAME OVER", 300, 170, 30, RED);
+            DrawText("Time ran out!", 320, 230, 20, WHITE);
+        }
+
+        const char* scoreText = TextFormat("Your point is %d", totalPoints);
+        DrawText(scoreText, (int)(level.GetMapWidth() / 2.0f) - MeasureText(scoreText, 20) / 2, 260, 20, WHITE);
+
+        DrawRectangleRec(restartButton, RAYWHITE);
+        DrawRectangleLinesEx(restartButton, 2, DARKGRAY);
+        DrawText("Restart level", (int)restartButton.x + 50, (int)restartButton.y + 15, 20, BLACK);
+    }
+    interact.DrawDraggedFurniture();
+    EndMode2D();
+
+   
 
     // Temporarily used to capture world coordinates (displayed in the top-right corner)
     Vector2 mw = GetScreenToWorld2D(GetMousePosition(), camera);
