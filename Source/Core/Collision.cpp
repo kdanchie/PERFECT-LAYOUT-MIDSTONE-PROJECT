@@ -7,18 +7,6 @@ namespace COLLISION {
 
 	}
 
-	int relationshipPoints(const Furniture& a, const Furniture& b) {
-		// Checks which Feng Shui element the first furniture object belongs to.
-		switch (a.element) {
-		case FengShuiElement::Fire:  return fireUpdate(a, b);
-		case FengShuiElement::Wood:  return woodUpdate(a, b);
-		case FengShuiElement::Metal: return metalUpdate(a, b);
-		case FengShuiElement::Water: return waterUpdate(a, b);
-		case FengShuiElement::Earth: return earthUpdate(a, b);
-		default: return 0;
-		}
-	}
-
 	void info(const Furniture& a, const Furniture& b, int screenLimit) {
 		if (CheckCollisionRecs(a.hitbox, b.hitbox)) {
 

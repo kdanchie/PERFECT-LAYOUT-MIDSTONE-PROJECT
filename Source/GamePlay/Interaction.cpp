@@ -64,26 +64,6 @@ void Interaction::RecalculateScores(){
 
 Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) { InitialGrid(cols, rows); }
 
-namespace {
-    // Returns a color based on the furniture's Feng Shui element.
-    Color ElementColor(FengShuiElement element) {
-        switch (element) {
-        case FengShuiElement::Wood:  return DARKGREEN;
-        case FengShuiElement::Fire:  return RED;
-        case FengShuiElement::Earth: return PURPLE;
-        case FengShuiElement::Metal: return GOLD;
-        case FengShuiElement::Water: return BLUE;
-        default: return WHITE;
-        }
-    }
-    // Checks if two furniture objects are next to each other on the grid.
-    bool IsAdjacent(const GridFurniture& a, const GridFurniture& b) {
-        const bool separated = a.col + a.spanCols <= b.col || b.col + b.spanCols <= a.col ||
-            a.row + a.spanRows <= b.row || b.row + b.spanRows <= a.row;
-        const bool closeX = a.col - 1 <= b.col + b.spanCols - 1 && b.col - 1 <= a.col + a.spanCols - 1;
-        const bool closeY = a.row - 1 <= b.row + b.spanRows - 1 && b.row - 1 <= a.row + a.spanRows - 1;
-        return separated && closeX && closeY;
-    }
 void Interaction::InitialGrid(int cols, int rows) {
     gridCols = cols;
     gridRows = rows;
@@ -215,9 +195,8 @@ void Interaction::HandleInput(Vector2 mousePos){
             targetRow = std::clamp(targetRow, 0, gridRows - sRows);
 
             // If the target grid is not occupied and placement is valid, update its logical location.
-            const bool validPlacement = !IsAreaOccupied(targetCol, targetRow, sCols, sRows, draggedIndex) &&
-                IsPlacementValid(furnitures[draggedIndex], targetCol, targetRow);
-            if (validPlacement) {
+            if (!IsAreaOccupied(targetCol, targetRow, sCols, sRows, draggedIndex) &&
+                IsPlacementValid(furnitures[draggedIndex], targetCol, targetRow)) {
                 furnitures[draggedIndex].col = targetCol;
                 furnitures[draggedIndex].row = targetRow;
                 draggedFromInventory = false;
@@ -240,30 +219,6 @@ void Interaction::HandleInput(Vector2 mousePos){
             f.item.hitbox.height = f.item.object.height + hitboxPadding;
             f.item.hitbox.x = f.item.object.x - hitboxOffset;
             f.item.hitbox.y = f.item.object.y - hitboxOffset;
-            
-            // Calculates the center position of the furniture object for displaying feedback.
-            feedbackPosition = {
-                f.item.object.x + f.item.object.width / 2.0f,
-                f.item.object.y + f.item.object.height / 2.0f
-            };
-            // Stores the feedback type based on whether the furniture placement is valid.
-            // Also stores the Feng Shui element of the furniture.
-            feedbackEvent = { validPlacement ? PlacementFeedback::Positive : PlacementFeedback::Negative, f.item.element };
-            if (validPlacement) {
-                for (int i = 0; i < (int)furnitures.size(); ++i) {
-                    if (i == draggedIndex || !IsAdjacent(f, furnitures[i])) continue;
-                    // Checks the relationship points between both furniture objects.
-                    // If either relationship gives negative points, the placement receives negative feedback.
-                    if (COLLISION::relationshipPoints(f.item, furnitures[i].item) < 0 ||
-                        COLLISION::relationshipPoints(furnitures[i].item, f.item) < 0) {
-                        feedbackEvent.type = PlacementFeedback::Negative;
-                        break;
-                    }
-                }
-            }
-            // Sets how long the feedback should remain visible 
-            feedbackTimer = 0.55f;
-            feedbackPending = true;
 
             RecalculateScores();
             draggedIndex = -1;
@@ -272,49 +227,7 @@ void Interaction::HandleInput(Vector2 mousePos){
 
 }
 
-// Draws the grid and handles the placement feedback animations.
 void Interaction::DrawGrid(){
-     // std::max makes sure the timer never goes below 0.
-    feedbackTimer = std::max(0.0f, feedbackTimer - GetFrameTime());
-    if (feedbackTimer > 0.0f) {
-        // Calculates the strength of the feedback based on the remaining time.
-        // The value gets smaller as the timer runs out.
-        const float strength = feedbackTimer / 0.55f;
-        // Checks if the furniture placement received positive feedback.
-        if (feedbackEvent.type == PlacementFeedback::Positive) {
-            // Creates a transparent glow using the furniture's Feng Shui element color.
-            const Color glow = Fade(ElementColor(feedbackEvent.element), 0.28f * strength);
-            // Draws a filled circle around the furniture to show positive feedback.
-            DrawCircleV(feedbackPosition, gridPixel * (0.7f + strength * 0.35f), glow);
-            // Draws an outline around the furniture that fades as the timer decreases.
-            DrawCircleLines(
-                (int)feedbackPosition.x,
-                (int)feedbackPosition.y,
-                gridPixel * 0.55f,
-                Fade(ElementColor(feedbackEvent.element), strength)
-            );
-        // Checks if the furniture placement received negative feedback.
-        } else if (feedbackEvent.type == PlacementFeedback::Negative) {
-            // Draws a dark transparent circle to show negative feedback.
-            DrawCircleV(feedbackPosition, gridPixel * 0.75f, Fade(DARKGRAY, 0.36f * strength));
-            // Creates a shaking effect by using a sine wave.
-            const float shake = std::sin(GetTime() * 45.0f) * gridPixel * 0.12f * strength;
-            // Draws a horizontal red line that moves slightly to create a shaking effect.
-            DrawLineEx(
-                { feedbackPosition.x - gridPixel * 0.35f + shake, feedbackPosition.y },
-                { feedbackPosition.x + gridPixel * 0.35f + shake, feedbackPosition.y },
-                3.0f,
-                Fade(RED, strength)
-            );
-            // Draws a vertical red line to complete the X-shaped negative feedback symbol.
-            DrawLineEx(
-                { feedbackPosition.x, feedbackPosition.y - gridPixel * 0.35f },
-                { feedbackPosition.x, feedbackPosition.y + gridPixel * 0.35f },
-                3.0f,
-                Fade(RED, strength)
-            );
-        }
-    }
     // Draw dynamically scaled grid lines
     float gridTotalWidth = gridCols * gridPixel;
     float gridTotalHeight = gridRows * gridPixel;
@@ -322,7 +235,6 @@ void Interaction::DrawGrid(){
         float lineX = startX + (i * gridPixel);
         DrawLine(lineX, startY, lineX, startY + gridTotalHeight, LIGHTGRAY);
     }
-
     for (int i = 0; i <= gridRows; i++) {
         float lineY = startY + (i * gridPixel);
         DrawLine(startX, lineY, startX + gridTotalWidth, lineY, LIGHTGRAY);
@@ -340,7 +252,6 @@ void Interaction::DrawGrid(){
                 DrawRectangleRec(cellRec, Fade(RED, 0.35f));
             }
         }
-
     }
 
     // Draw all furniture and text (except the dragged one)
@@ -354,17 +265,8 @@ void Interaction::DrawGrid(){
         for (int i = 0; i < (int)furnitures.size(); i++) {
              if (i != draggedIndex && furnitures[i].inRoom) {
                     COLLISION::info(furnitures[draggedIndex].item, furnitures[i].item, screenUpperLimit);
-                }
-            }
-
              }
         }
     }
     
-}
-
-PlacementFeedbackEvent Interaction::TakeFeedback() {
-    if (!feedbackPending) return {};
-    feedbackPending = false;
-    return feedbackEvent;
 }

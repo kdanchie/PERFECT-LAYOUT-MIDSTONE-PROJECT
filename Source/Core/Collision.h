@@ -5,8 +5,6 @@
 namespace COLLISION {
 
 	bool detection(const Furniture& a, const Furniture& b);
-	// Calculates the relationship points between two furniture objects.
-	int relationshipPoints(const Furniture& a, const Furniture& b);
 	void info(const Furniture& a, const Furniture& b, int screenLimit);
 	void updatePoints(Furniture& a, const Furniture& b);
 	int fireUpdate(const Furniture& a, const Furniture& b);
