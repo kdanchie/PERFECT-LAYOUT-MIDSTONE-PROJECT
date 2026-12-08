@@ -13,13 +13,17 @@ LevelConfig GetLevel1Config(){
             { "Lamp", FengShuiElement::Fire,  Category::Electric, 4, 2, 2, 1},
             { "Bed", FengShuiElement::Water, Category::Rest,     8, 1, 2, 2},
             { "Closet", FengShuiElement::Earth, Category::Storage,  12, 4, 1, 2},
-            { "TV", FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1}
+            { "TV", FengShuiElement::Metal, Category::Electric, 2, 5, 1, 1},
+            { "Sofa",  FengShuiElement::Fire,  Category::Rest,     1, 3, 2, 1 }, // for inventory scrolling test
+            { "Desk",  FengShuiElement::Wood,  Category::Storage, 10, 5, 1, 1 }, 
+            { "Chair", FengShuiElement::Metal, Category::Rest,     5, 5, 1, 1 }, 
         },
         {
             { 6, 7, CellType::Door },
             { 7, 7, CellType::Door },
             { 8, 7, CellType::Door }
-        }
+        },
+        1000
     };
 
     return level1;

@@ -30,6 +30,7 @@ struct LevelConfig {
     int gridCols, gridRows;           // Total Number of Grid Cells
     std::vector<FurnitureSpawnData> furnitures;
     std::vector<SpecialCellData> specialCells;
+    int targetScore = 1200;
 };
 
 

@@ -1,5 +1,4 @@
 #include "Collision.h"
-#include <iostream>
 
 namespace COLLISION {
 
@@ -64,7 +63,7 @@ namespace COLLISION {
 			case FengShuiElement::Metal:
 				return -50;
 		default:
-			return a.points;
+			return 0;
 		}
 	}
 	int woodUpdate(const Furniture& a, const Furniture& b){
@@ -78,7 +77,7 @@ namespace COLLISION {
 		case FengShuiElement::Metal:
 			return -50;
 		default:
-			return a.points;
+			return 0;
 		}
 	}
 
@@ -93,7 +92,7 @@ namespace COLLISION {
 		case FengShuiElement::Wood:
 			return -50;
 		default:
-			return a.points;
+			return 0;
 		}
 	}
 
@@ -108,7 +107,7 @@ namespace COLLISION {
 		case FengShuiElement::Fire:
 			return -50;
 		default:
-			return a.points;
+			return 0;
 		}
 	}
 
@@ -116,19 +115,16 @@ namespace COLLISION {
 		switch (b.element) {
 
 		case FengShuiElement::Metal:
-		case FengShuiElement::Earth:
+		case FengShuiElement::Fire:
 			return 100;
 
 		case FengShuiElement::Water:
 		case FengShuiElement::Wood:
 			return -50;
 		default:
-			return a.points;
+			return 0;
 		}
 	}
-
-
-
 
 	int FinalPoints(std::vector<Furniture> levelItems){
 		int points = 0;
@@ -136,8 +132,6 @@ namespace COLLISION {
 		for (int i = 0; i < levelItems.size(); i++) {
 			points += levelItems[i].points;
 		}
-		
-		
 		return points;
 	}
 }

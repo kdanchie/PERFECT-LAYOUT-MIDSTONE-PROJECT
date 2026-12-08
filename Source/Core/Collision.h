@@ -1,10 +1,8 @@
 #pragma once
 #include "raylib.h"
 #include "Furniture.h"
-#include <string>
 
 namespace COLLISION {
-
 
 	bool detection(const Furniture& a, const Furniture& b);
 	// Calculates the relationship points between two furniture objects.
