@@ -191,7 +191,7 @@ void Interaction::DrawGrid(){
 
     // Draw all furniture and text
     for (const auto& f : furnitures) {
-        Color boxColor = GRAY;
+      /*  Color boxColor = GRAY;
         switch (f.item.element) {
         case FengShuiElement::Wood:  boxColor = DARKGREEN; break;
         case FengShuiElement::Fire:  boxColor = RED;       break;
@@ -205,7 +205,22 @@ void Interaction::DrawGrid(){
         Rectangle renderRec = f.item.object;
         renderRec.x += origin.x;
         renderRec.y += origin.y;
-        DrawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
+        DrawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);*/
+       
+        // Stop drawing the colored box and draw the furniture object using its texture instead.
+            Vector2 origin = {
+                f.item.object.width / 2.0f,
+                f.item.object.height / 2.0f
+            };
+
+            Rectangle destination = f.item.object;
+
+            destination.x += origin.x;
+            destination.y += origin.y;
+
+            Rectangle source = {0.0f, 0.0f, static_cast<float>(f.item.furnitureTexture.width), static_cast<float>(f.item.furnitureTexture.height)};
+            DrawTexturePro(f.item.furnitureTexture, source, destination, origin, static_cast<float>(f.item.rotationAngle), WHITE);
+
 
         DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);
         DrawText(f.item.GetElementNameStr().data(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);

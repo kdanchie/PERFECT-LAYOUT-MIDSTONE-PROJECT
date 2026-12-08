@@ -23,10 +23,12 @@ public:
 	int rotationAngle = 0;
 	Ray orentation{};
 	float rotation = 0.0f;
+	Texture2D furnitureTexture{};
 	Rectangle object{};
 	Rectangle hitbox{};
 	int points = 0;
 	int baseValues[4] = { 100, 75, 25, 50 };
+	
 
 	Furniture() = default;
 

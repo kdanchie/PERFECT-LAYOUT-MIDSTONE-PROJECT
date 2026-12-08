@@ -1,3 +1,4 @@
+#if 0
 #include "SceneTestLevel.h"
 
 SceneTestLevel::SceneTestLevel() {
@@ -218,3 +219,4 @@ void SceneTestLevel::render(){
     int textWidth = MeasureText(coordText, 20);
     DrawText(coordText, GetScreenWidth() - textWidth - 10, 10, 20, RED);
 }
+#endif 

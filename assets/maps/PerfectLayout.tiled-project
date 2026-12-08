@@ -16,11 +16,12 @@
             "storageType": "int",
             "type": "enum",
             "values": [
+                "None",
+                "Wood",
                 "Fire",
-                "Water",
                 "Earth",
                 "Metal",
-                "Wood"
+                "Water"
             ],
             "valuesAsFlags": false
         },

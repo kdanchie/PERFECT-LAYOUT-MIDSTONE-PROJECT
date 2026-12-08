@@ -1,38 +1,59 @@
 #pragma once
+
+#include <cstdint>
 #include <string>
 #include <vector>
+
 #include "FengShuiTypes.h"
 #include "Furniture.h"
-#include "Grid.h"
 
-// Generation Settings for Individual Furniture Items
-struct FurnitureSpawnData {
+struct FurnitureSpawnData
+{
     std::string name = "Furniture";
-    FengShuiElement element;
-    Category category;
-    int col, row;           // Initial Position
-    int spanCols, spanRows; // Initial Width and Height
+
+    FengShuiElement element = FengShuiElement::None;
+    Category category = Rest;
+
+    float tiledX = 0.0f;
+    float tiledY = 0.0f;
+
+    int spanCols = 1;
+    int spanRows = 1;
+
+    // Local ID inside the FurnitureCatalog.
+    std::uint32_t localTileID = 0;
+
+    // Actual image assigned to the tile in Tiled.
+    std::string imagePath;
 };
 
-//Configuration of special tiles (For example: doors, windows, or special Five Elements floor)
-struct SpecialCellData {
-    int col, row;
-    CellType type;
-    FengShuiElement terrainElement;
+
+struct SpecialCellData
+{
+    int col = 0;
+    int row = 0;
+
+    CellType type = CellType::None;
+    FengShuiElement terrainElement = FengShuiElement::None;
 };
 
 
-// Configuration data for the entire level
-struct LevelConfig {
+struct LevelConfig
+{
     std::string tmxPath;
+    std::string levelTestPath;
     std::string tilesetPath;
-    int houseStartCol, houseStartRow; // The starting point at the top-left corner of the grid
-    int gridCols, gridRows;           // Total Number of Grid Cells
+
+    int houseStartCol = 5;
+    int houseStartRow = 3;
+
+    int gridCols = 15;
+    int gridRows = 8;
+
     std::vector<FurnitureSpawnData> furnitures;
     std::vector<SpecialCellData> specialCells;
+
+    bool loaded = false;
 };
 
-
-// Function to retrieve level settings
 LevelConfig GetLevel1Config();
-// LevelConfig GetLevel2Config();
