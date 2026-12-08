@@ -33,6 +33,7 @@ private:
     Rectangle restartButton = { 280, 300, 240, 50 };
     Rectangle inventoryPanel = { 680, 70, 110, 300 };
     float inventoryScroll = 0.0f; // Control storage compartment scrolling
+    float displayImpurity = 1.0f; // The Impurity meter is full at the start of the level.
 
     //=======Grid Stuff========
     Interaction interact{ 1, 1 };

@@ -81,6 +81,7 @@ void SceneTestLevel::ResetLevel() {
     levelState = LevelState::Playing;
     interact.draggedIndex = -1;
     inventoryScroll = 0.0f; // Reset scroll position
+    displayImpurity = 1.0f;
     LoadFromConfig(currentConfig); // Reload the level, and all furniture and grid items will return to their original positions.
 }
 
@@ -215,6 +216,14 @@ void SceneTestLevel::resize(int width, int height){
 
 
 void SceneTestLevel::update(float time, float dt){
+
+    // Calculate the current ratio of the Impurity value.
+    float progress = (float)interact.totalScore / (float)currentConfig.targetScore;
+    float targetImpurity = std::clamp(1.0f - progress, 0.0f, 1.0f);
+
+    float smoothSpeed = 5.0f;
+    displayImpurity += (targetImpurity - displayImpurity) * smoothSpeed * dt;
+
     Vector2 mousePosition = GetMousePosition();                          // For UI
     Vector2 mouseWorld = GetScreenToWorld2D(GetMousePosition(), camera); // For maps and furnitures
 
@@ -238,6 +247,21 @@ void SceneTestLevel::update(float time, float dt){
     interact.HandleInput(mouseWorld);
     // Next, handle the rollers on the storage bins and the pull-out furniture.
     UpdateInventoryUI(mouseWorld);
+
+    bool allFurniturePlaced = true;
+    for (int i = 0; i < (int)interact.furnitures.size(); i++) {
+        if (!interact.furnitures[i].inRoom) {
+            allFurniturePlaced = false;
+            break;
+        }
+    }
+
+    // Check if the score meets the requirement,all furnitures are placed and no furniture is under dragging,if all yes,pass immediately
+    if (allFurniturePlaced && interact.draggedIndex == -1 && interact.totalScore >= currentConfig.targetScore) {
+        levelState = LevelState::Success;
+        CalculateFinalPoints();
+        return;
+    }
 
     levelTimer.Update(dt);
     if (levelTimer.IsFinished()) {
@@ -284,8 +308,20 @@ void SceneTestLevel::render(){
     interact.DrawDraggedFurniture();
     EndMode2D();
 
+    // Calculate the remaining impurity ratio (1.0 = completely full, 0.0 = fully purified/zero)
+    float progress = (float)interact.totalScore / (float)currentConfig.targetScore;
+    float impurityRatio = std::clamp(1.0f - progress, 0.0f, 1.0f);
+    Rectangle barBg = { 150, 12, 200, 18 };
+    Rectangle barFill = { barBg.x, barBg.y, barBg.width * displayImpurity, barBg.height };
+    // Paint the base color (cleansed empty slots)
+    DrawRectangleRec(barBg, DARKGRAY);
+    // Draw the remaining Corruption value (purple)
+    DrawRectangleRec(barFill, PURPLE);
+    // Draw the outer frame
+    DrawRectangleLinesEx(barBg, 2, BLACK);
+    DrawText(TextFormat("Impurity: %.0f%%", displayImpurity * 100.0f), (int)barBg.x + 210, 12, 18, BLACK);
+
     DrawText(TextFormat("Time: %03.0f", levelTimer.GetRemainingTime()), 10, 10, 20, BLACK);
-    DrawText(TextFormat("Score: %d", interact.totalScore), 150, 10, 20, BLACK);
 
     // Temporarily used to capture world coordinates (displayed in the top-right corner)
     Vector2 mw = GetScreenToWorld2D(GetMousePosition(), camera);
