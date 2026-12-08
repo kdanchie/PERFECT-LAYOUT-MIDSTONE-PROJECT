@@ -1,7 +1,6 @@
 #pragma once
 #include "raylib.h"
 #include "Furniture.h"
-#include <string>
 
 namespace COLLISION {
 

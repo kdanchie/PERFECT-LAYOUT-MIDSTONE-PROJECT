@@ -2,12 +2,6 @@
 #include "raylib.h"
 #include <tmxlite/Map.hpp>
 #include <string>
-#include <vector>
-#include "Grid.h"
-#include "Furniture.h"
-
-// Preliminary announcement
-struct GridCell;
 
 class LevelGenerator {
 private:
@@ -34,13 +28,4 @@ public:
     float GetTileWidth() const { return mapLoaded ? static_cast<float>(map.getTileSize().x) : 0.0f; }
     float GetTileHeight() const { return mapLoaded ? static_cast<float>(map.getTileSize().y) : 0.0f; }
 
-    
-    /*static bool LoadLevelData(const std::string& filePath,
-        std::vector<std::vector<GridCell>>& outGrid,
-        std::vector<Furniture*>& outFurnitureList);*/
-
-private:
-    
-    /*static CellType MapIntToCellType(int typeCode);
-    static FengShuiElement MapStringToElement(const std::string& elementStr);*/
 };

@@ -232,8 +232,7 @@ void SceneTestLevel::update(float time, float dt){
 
     if (levelState != LevelState::Playing) {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mouseWorld, restartButton)) {
-            ResetLevel();
-            interact.RecalculateScores();
+            ResetLevel();            
         }
         return;
     }

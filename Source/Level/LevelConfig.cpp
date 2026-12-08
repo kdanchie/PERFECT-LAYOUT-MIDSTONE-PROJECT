@@ -23,7 +23,7 @@ LevelConfig GetLevel1Config(){
             { 7, 7, CellType::Door },
             { 8, 7, CellType::Door }
         },
-        level1.targetScore = 1000
+        1000
     };
 
     return level1;
