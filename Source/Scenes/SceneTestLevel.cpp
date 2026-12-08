@@ -1,4 +1,4 @@
-#if 0
+#if 1
 #include "SceneTestLevel.h"
 #include "Feedback.h"
 
@@ -46,8 +46,8 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
     for (const auto& data : config.furnitures) {
         GridFurniture gf;
         gf.name = data.name;
-        gf.col = data.col;
-        gf.row = data.row;
+        //gf.col = data.spanCols;
+        //gf.row = data.spanRows;
         gf.spanCols = data.spanCols;
         gf.spanRows = data.spanRows;
 
