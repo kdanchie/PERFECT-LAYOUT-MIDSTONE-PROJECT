@@ -2,7 +2,9 @@
 #include "Feedback.h"
 
 SceneTestLevel::SceneTestLevel() {
-    LoadFromConfig(GetLevel1Config());
+	// call function to load the level config from the tmx and level.tmx files (levelconfig stuff)
+    currentConfig = LoadLevelConfig("assets/maps/testmap.tmx","assets/maps/LevelTest.tmx");
+    LoadFromConfig(currentConfig);
 }
 
 std::string_view SceneTestLevel::get_name() const {
@@ -45,8 +47,13 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
     for (const auto& data : config.furnitures) {
         GridFurniture gf;
         gf.name = data.name;
-        gf.col = data.col;
-        gf.row = data.row;
+
+
+       /* gf.col = data.col;
+        gf.row = data.row;*/
+        gf.col = static_cast<int>(data.tiledX);
+        gf.row = static_cast<int>(data.tiledY);
+
         gf.spanCols = data.spanCols;
         gf.spanRows = data.spanRows;
 
@@ -69,6 +76,9 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
             actualWidth + hitboxPadding,
             actualHeight + hitboxPadding
         };
+
+        gf.texture = LoadTexture(data.imagePath.c_str());
+		gf.inRoom = false;
 
         interact.furnitures.push_back(gf);
     }

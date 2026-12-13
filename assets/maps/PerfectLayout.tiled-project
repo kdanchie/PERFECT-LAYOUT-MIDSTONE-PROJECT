@@ -1,0 +1,89 @@
+{
+    "automappingRulesFile": "",
+    "commands": [
+    ],
+    "compatibilityVersion": 1100,
+    "extensionsPath": "extensions",
+    "folders": [
+        "../"
+    ],
+    "properties": [
+    ],
+    "propertyTypes": [
+        {
+            "id": 2,
+            "name": "Attribute",
+            "storageType": "int",
+            "type": "enum",
+            "values": [
+                "None",
+                "Wood",
+                "Fire",
+                "Earth",
+                "Metal",
+                "Water"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 3,
+            "name": "Category",
+            "storageType": "int",
+            "type": "enum",
+            "values": [
+                "Rest",
+                "Storage",
+                "Plant",
+                "Electric"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 1,
+            "members": [
+                {
+                    "name": "Attribute",
+                    "propertyType": "Attribute",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "Category",
+                    "propertyType": "Category",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "Height",
+                    "type": "float",
+                    "value": 1
+                },
+                {
+                    "name": "Name",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "Width",
+                    "type": "float",
+                    "value": 1
+                }
+            ],
+            "name": "Furniture",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        }
+    ]
+}

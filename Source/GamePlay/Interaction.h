@@ -16,6 +16,8 @@ struct GridFurniture {
     int spanCols = 1;
     int spanRows = 1;
     bool inRoom = false; // false = Still in the storage box; true = Already moved into the room
+	Texture2D texture{};
+
 };
 
 // Defines the different types of feedback that can happen when placing furniture.
