@@ -28,7 +28,7 @@ private:
     LevelGenerator level;
     LevelConfig currentConfig;
     Camera2D camera{};
-    Timer levelTimer{ 30.0f };
+    Timer levelTimer{ 35.0f };
     LevelState levelState = LevelState::Playing;
     Rectangle restartButton = { 280, 300, 240, 50 };
     Rectangle inventoryPanel = { 680, 70, 110, 300 };

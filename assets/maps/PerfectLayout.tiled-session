@@ -1,9 +1,9 @@
 {
-    "activeFile": "LevelTest.tmx",
+    "activeFile": "Level3.tmx",
     "expandedProjectPaths": [
-        ".",
+        "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets",
         "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture",
-        "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets"
+        "."
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
@@ -29,6 +29,17 @@
             "viewCenter": {
                 "x": 544,
                 "y": 319.5
+            }
+        },
+        "Level3.tmx": {
+            "expandedObjectLayers": [
+                3
+            ],
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 544,
+                "y": 460.5
             }
         },
         "LevelTest.tmx": {
@@ -70,15 +81,16 @@
     "map.width": 17,
     "openFiles": [
         "testmap.tmx",
-        "Level1.tmx",
+        "Level3.tmx",
         "LevelTest.tmx"
     ],
     "project": "PerfectLayout.tiled-project",
     "property.type": "float",
     "recentFiles": [
         "testmap.tmx",
-        "Level1.tmx",
         "LevelTest.tmx",
+        "Level3.tmx",
+        "Level1.tmx",
         "C:/GameDev/Repositorio/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture/FurnitureCatalog.tsx"
     ],
     "tileset.lastUsedExportFilter": "Tiled tileset files (*.tsx *.xml)"

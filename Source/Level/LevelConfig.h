@@ -51,7 +51,7 @@ struct LevelConfig
 
     bool loaded = false;
 
-    int targetScore = 1200;
+    int targetScore = 500;
 };
 
 // Carrega e prepara automaticamente os dados do level.
