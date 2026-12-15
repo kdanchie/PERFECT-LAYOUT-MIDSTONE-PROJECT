@@ -38,4 +38,3 @@ Thumbs.db
 # Dependencies and packages
 packages/
 *.lock.json
-Source/Scenes/SceneTestLevel.cpp
