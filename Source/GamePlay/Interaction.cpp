@@ -196,7 +196,7 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
     // Draw Feng Shui element icon
     if (IsTextureValid(icon) && !(draggedIndex != -1 && &f == &furnitures[draggedIndex])) {
 
-        float iconSize = 15.0f;
+        float iconSize = 19.0f;
         float gap = -11.0f;
 
         Vector2 gridCenter = {startX + (f.col + f.spanCols / 2.0f) * gridPixel, startY + (f.row + f.spanRows / 2.0f) * gridPixel};
