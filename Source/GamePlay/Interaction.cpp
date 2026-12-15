@@ -177,7 +177,7 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
 
     //drawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
     /*DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);*/
-    DrawText(f.name.c_str(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
+    /*DrawText(f.name.c_str(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);*/
 
 	//draw the texture of the furniture
     DrawTexturePro(f.texture, { 0, 0, (float)f.texture.width, (float)f.texture.height }, renderRec, origin, f.item.rotationAngle, WHITE);
@@ -222,7 +222,7 @@ void Interaction::DrawDraggedFurniture() {
 }
 
 void Interaction::HandleInput(Vector2 mousePos){
-    float itemSize = gridPixel * 0.8f;
+    float itemSize = gridPixel * 0.95f;
     float itemOffset = (gridPixel - itemSize) / 2.0f;
 
     // Drag detection

@@ -3,6 +3,7 @@
 #include "Furniture.h"
 #include "Collision.h"
 #include "Grid.h"
+#include <string>
 #include <cmath> // need std::floor
 #include <algorithm> // need std::clamp and std::find
 #include <vector>

@@ -42,8 +42,9 @@ struct LevelConfig
     int houseStartCol = 5;
     int houseStartRow = 3;
 
-    int gridCols = 15;
-    int gridRows = 8;
+    int gridCols = 10;//15
+    int gridRows = 5;//8
+    float gridScale = 1.5f;
 
     std::vector<FurnitureSpawnData> furnitures;
     std::vector<SpecialCellData> specialCells;

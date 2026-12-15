@@ -19,7 +19,7 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
 
     // Dynamically adjust grid size and position
     interact.InitialGrid(config.gridCols, config.gridRows);
-    interact.gridPixel = level.GetTileWidth();
+    interact.gridPixel = level.GetTileWidth() * config.gridScale;;
     interact.startX = config.houseStartCol * level.GetTileWidth();
     interact.startY = config.houseStartRow * level.GetTileHeight();
 
@@ -44,7 +44,7 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
     // Clear out old furniture and prepare to generate based on the list.
     interact.furnitures.clear();
 
-    float itemSize = interact.gridPixel * 0.8f;
+    float itemSize = interact.gridPixel * 0.95f;
     float itemOffset = (interact.gridPixel - itemSize) / 2.0f;
     float hitboxPadding = itemSize * 0.1f;
     float hitboxOffset = hitboxPadding / 2.0f;

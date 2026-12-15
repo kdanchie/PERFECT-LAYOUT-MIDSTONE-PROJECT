@@ -375,7 +375,7 @@ namespace
 
 	//load door
 
-    bool LoadDoorObjects( const std::string& path, int houseStartCol, int houseStartRow, int gridCols, int gridRows, std::vector<SpecialCellData>& output){
+    bool LoadDoorObjects( const std::string& path, int houseStartCol, int houseStartRow, int gridCols, int gridRows, float gridScale, std::vector<SpecialCellData>& output){
         tmx::Map map;
 
         if (!map.load(path)){
@@ -392,6 +392,10 @@ namespace
 
         const float roomStartX = static_cast<float>(houseStartCol * tileSize.x);
         const float roomStartY = static_cast<float>(houseStartRow * tileSize.y);
+
+        const float cellW = tileSize.x * gridScale;
+        const float cellH = tileSize.y * gridScale;
+
 
         bool foundDoorLayer = false;
         int doorCount = 0;
@@ -417,13 +421,18 @@ namespace
                 if (bounds.width <= 0 || bounds.height <= 0)
                     continue;
 
-                const int firstCol = static_cast<int>(std::floor((bounds.left - roomStartX) / tileSize.x));
+                /*const int firstCol = static_cast<int>(std::floor((bounds.left - roomStartX) / tileSize.x));
 
                 int firstRow = static_cast<int>(std::floor((bounds.top - roomStartY) / tileSize.y));
 
                 const int lastCol = static_cast<int>(std::ceil((bounds.left + bounds.width - roomStartX) / tileSize.x)) - 1;
 
-                int lastRow = static_cast<int>(std::ceil((bounds.top + bounds.height - roomStartY) / tileSize.y)) - 1;
+                int lastRow = static_cast<int>(std::ceil((bounds.top + bounds.height - roomStartY) / tileSize.y)) - 1;*/
+
+                const int firstCol = static_cast<int>(std::floor((bounds.left - roomStartX) / cellW));
+                int firstRow = static_cast<int>(std::floor((bounds.top - roomStartY) / cellH));
+                const int lastCol = static_cast<int>(std::ceil((bounds.left + bounds.width - roomStartX) / cellW)) - 1;
+                int lastRow = static_cast<int>(std::ceil((bounds.top + bounds.height - roomStartY) / cellH)) - 1;
 
                 if (firstRow == gridRows && lastRow == gridRows){
                     firstRow = gridRows - 1;
@@ -502,7 +511,7 @@ LevelConfig LoadLevelConfig(const std::string& mapPath, const std::string& level
     const bool furnitureLoaded = LoadFurnitureObjects(config.levelTestPath, static_cast<int>(tileSize.x), config.furnitures);
 
 	// load doors from map.tmx
-    const bool doorsLoaded = LoadDoorObjects( config.tmxPath, config.houseStartCol, config.houseStartRow, config.gridCols, config.gridRows, config.specialCells);
+    const bool doorsLoaded = LoadDoorObjects( config.tmxPath, config.houseStartCol, config.houseStartRow, config.gridCols, config.gridRows, config.gridScale, config.specialCells);
 
     config.loaded = tilesetLoaded && furnitureLoaded && doorsLoaded;
 
