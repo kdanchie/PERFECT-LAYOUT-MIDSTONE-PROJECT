@@ -160,7 +160,7 @@ bool Interaction::IsPlacementValid(const GridFurniture& f, int targetCol, int ta
 }
 
 void Interaction::DrawSingleFurniture(const GridFurniture& f){
-    Color boxColor = GRAY;
+    /*Color boxColor = GRAY;
     switch (f.item.element) {
     case FengShuiElement::Wood:  boxColor = DARKGREEN; break;
     case FengShuiElement::Fire:  boxColor = RED;       break;
@@ -168,7 +168,7 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
     case FengShuiElement::Metal: boxColor = GOLD;      break;
     case FengShuiElement::Water: boxColor = BLUE;      break;
     default:                     boxColor = GRAY;      break;
-    }
+    }*/
 
     Vector2 origin = { f.item.object.width / 2.0f, f.item.object.height / 2.0f };
     Rectangle renderRec = f.item.object;
@@ -176,7 +176,7 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
     renderRec.y += origin.y;
 
     //drawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
-    DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);
+    /*DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);*/
     DrawText(f.name.c_str(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
 
 	//draw the texture of the furniture

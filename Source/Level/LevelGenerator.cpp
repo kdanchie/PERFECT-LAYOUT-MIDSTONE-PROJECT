@@ -30,6 +30,10 @@ if (tilesets.empty())
     return false;
 }
 
+if (IsTextureValid(tilesetTexture)) {
+    UnloadTexture(tilesetTexture);
+}
+
 // Load Tile Images
 tilesetTexture = LoadTexture(tilesetPath.c_str());
 if (!IsTextureValid(tilesetTexture))

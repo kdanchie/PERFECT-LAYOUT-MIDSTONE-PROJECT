@@ -1,8 +1,6 @@
 #pragma once
 #include "raylib.h"
 #include "FengShuiTypes.h"
-#include <iostream>
-#include <string>
 #include <string_view>
 #include <vector>
 #include <cmath>
@@ -68,7 +66,7 @@ public:
 
 	}
 
-	const void AddPoints(int plusPoints) {
+	void AddPoints(int plusPoints) {
 		points += plusPoints;
 	}
 
