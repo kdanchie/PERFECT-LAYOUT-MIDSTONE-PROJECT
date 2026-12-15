@@ -3,7 +3,7 @@
 
 SceneTestLevel::SceneTestLevel() {
 	// call function to load the level config from the tmx and level.tmx files (levelconfig stuff)
-    currentConfig = LoadLevelConfig("assets/maps/testmap.tmx","assets/maps/LevelTest.tmx");
+    currentConfig = LoadLevelConfig("assets/maps/testmap.tmx","assets/maps/Level1.tmx");
     LoadFromConfig(currentConfig);
 }
 

@@ -194,9 +194,9 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
     }
 
     // Draw Feng Shui element icon
-    if (IsTextureValid(icon) && !(draggedIndex != -1 && &f == &furnitures[draggedIndex])) {
+    if (IsTextureValid(icon) /*&& !(draggedIndex != -1 && &f == &furnitures[draggedIndex])*/) {
 
-        float iconSize = 19.0f;
+        float iconSize = 25.0f;
         float gap = -11.0f;
 
         Vector2 gridCenter = {startX + (f.col + f.spanCols / 2.0f) * gridPixel, startY + (f.row + f.spanRows / 2.0f) * gridPixel};
@@ -207,7 +207,7 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
         Rectangle iconRec = { iconPosition.x, iconPosition.y, iconSize, iconSize };
 
        // Make the icon visible while dragging, keeping it aligned with the furniture
-        //if (draggedIndex >= 0 && &f == &furnitures[draggedIndex]) {gridCenter = {startX + ((f.item.object.x - startX) / gridPixel + f.spanCols / 2.0f) * gridPixel,startY + ((f.item.object.y - startY) / gridPixel + f.spanRows / 2.0f) * gridPixel};        
+        if (draggedIndex >= 0 && &f == &furnitures[draggedIndex]) {gridCenter = {startX + ((f.item.object.x - startX) / gridPixel + f.spanCols / 2.0f) * gridPixel,startY + ((f.item.object.y - startY) / gridPixel + f.spanRows / 2.0f) * gridPixel};        
         
         DrawTexturePro(icon,{ 0, 0, (float)icon.width, (float)icon.height },iconRec,{ iconSize / 2.0f, iconSize / 2.0f }, f.item.rotationAngle, WHITE);
     }
