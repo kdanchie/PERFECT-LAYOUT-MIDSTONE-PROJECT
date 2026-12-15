@@ -34,6 +34,12 @@ void SceneTestLevel::LoadFromConfig(const LevelConfig& config) {
         }
     }
 
+    // Unload old furniture textures before clearing to prevent memory leaks
+    for (auto& f : interact.furnitures) {
+        if (IsTextureValid(f.texture)) {
+            UnloadTexture(f.texture);
+        }
+    }
 
     // Clear out old furniture and prepare to generate based on the list.
     interact.furnitures.clear();

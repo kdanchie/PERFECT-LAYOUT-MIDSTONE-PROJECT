@@ -103,6 +103,12 @@ Interaction::~Interaction() {
     UnloadTexture(earthIcon);
     UnloadTexture(metalIcon);
     UnloadTexture(waterIcon);
+
+    for (auto& f : furnitures) {
+        if (IsTextureValid(f.texture)) {
+            UnloadTexture(f.texture);
+        }
+    }
 }
 
 void Interaction::InitialGrid(int cols, int rows) {
