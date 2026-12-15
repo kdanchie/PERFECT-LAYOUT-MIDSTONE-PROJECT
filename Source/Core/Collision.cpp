@@ -1,11 +1,22 @@
 #include "Collision.h"
-#include <iostream>
 
 namespace COLLISION {
 
 	bool detection(const Furniture& a, const Furniture& b) {
 		return CheckCollisionRecs(a.hitbox, b.hitbox);
 
+	}
+
+	int relationshipPoints(const Furniture& a, const Furniture& b) {
+		// Checks which Feng Shui element the first furniture object belongs to.
+		switch (a.element) {
+		case FengShuiElement::Fire:  return fireUpdate(a, b);
+		case FengShuiElement::Wood:  return woodUpdate(a, b);
+		case FengShuiElement::Metal: return metalUpdate(a, b);
+		case FengShuiElement::Water: return waterUpdate(a, b);
+		case FengShuiElement::Earth: return earthUpdate(a, b);
+		default: return 0;
+		}
 	}
 
 	void info(const Furniture& a, const Furniture& b, int screenLimit) {
@@ -34,7 +45,7 @@ namespace COLLISION {
 				a.AddPoints(waterUpdate(a, b));
 				break;
 			case FengShuiElement::Earth:
-				a.AddPoints(waterUpdate(a, b));
+				a.AddPoints(earthUpdate(a, b));
 				break;
 			}
 
@@ -104,7 +115,7 @@ namespace COLLISION {
 		switch (b.element) {
 
 		case FengShuiElement::Metal:
-		case FengShuiElement::Earth:
+		case FengShuiElement::Fire:
 			return 100;
 
 		case FengShuiElement::Water:
@@ -115,17 +126,12 @@ namespace COLLISION {
 		}
 	}
 
-
-
-
 	int FinalPoints(std::vector<Furniture> levelItems){
 		int points = 0;
 
 		for (int i = 0; i < levelItems.size(); i++) {
 			points += levelItems[i].points;
 		}
-		
-		
 		return points;
 	}
 }

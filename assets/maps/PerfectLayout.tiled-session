@@ -1,0 +1,72 @@
+{
+    "activeFile": "LevelTest.tmx",
+    "expandedProjectPaths": [
+        "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets",
+        "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture",
+        "."
+    ],
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "C:/GameDev/Repositorio/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture/FurnitureCatalog.tsx": {
+            "dynamicWrapping": true,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture/FurnitureCatalog.tsx": {
+            "scaleInDock": 1
+        },
+        "LevelTest.tmx": {
+            "expandedObjectLayers": [
+                3
+            ],
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 579,
+                "y": 320.5
+            }
+        },
+        "testmap.tmx": {
+            "expandedObjectLayers": [
+                4
+            ],
+            "scale": 1,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 818,
+                "y": 415
+            }
+        },
+        "testmap.tmx#FurnitureCatalog": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "testmap.tmx#tilesset": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        }
+    },
+    "last.exportedFilePath": "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture",
+    "last.imagePath": "C:/GameDev/UnrealGitHub/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture",
+    "map.height": 10,
+    "map.lastUsedFormat": "tmx",
+    "map.width": 17,
+    "openFiles": [
+        "testmap.tmx",
+        "LevelTest.tmx",
+        "C:/GameDev/Repositorio/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture/FurnitureCatalog.tsx"
+    ],
+    "project": "PerfectLayout.tiled-project",
+    "property.type": "float",
+    "recentFiles": [
+        "testmap.tmx",
+        "C:/GameDev/Repositorio/PERFECT-LAYOUT-MIDSTONE-PROJECT/assets/furniture/FurnitureCatalog.tsx",
+        "LevelTest.tmx"
+    ],
+    "tileset.lastUsedExportFilter": "Tiled tileset files (*.tsx *.xml)"
+}
