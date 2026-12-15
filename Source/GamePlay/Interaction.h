@@ -61,6 +61,14 @@ public:
 
     bool IsAreaOccupied(int targetCol, int targetRow, int spanCols, int spanRows, int ignoreIndex = -1);
 
+    //Icon textures for Feng Shui elements
+    Texture2D woodIcon{};
+    Texture2D fireIcon{};
+    Texture2D earthIcon{};
+    Texture2D metalIcon{};
+    Texture2D waterIcon{};
+    ~Interaction();
+
 private:
     void DrawSingleFurniture(const GridFurniture& f);
 

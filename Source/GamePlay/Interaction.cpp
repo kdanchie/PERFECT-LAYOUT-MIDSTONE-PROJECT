@@ -88,7 +88,22 @@ void Interaction::RecalculateScores(){
     }
 }
 
-Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) { InitialGrid(cols, rows); }
+Interaction::Interaction(int cols, int rows) : gridCols(cols), gridRows(rows) {InitialGrid(cols, rows);
+
+    woodIcon = LoadTexture("assets/icons/wood.png");
+    fireIcon = LoadTexture("assets/icons/fire.png");
+    earthIcon = LoadTexture("assets/icons/earth.png");
+    metalIcon = LoadTexture("assets/icons/metal.png");
+    waterIcon = LoadTexture("assets/icons/water.png");
+}
+// destructor to unload textures when the Interaction object is destroyed
+Interaction::~Interaction() {
+    UnloadTexture(woodIcon);
+    UnloadTexture(fireIcon);
+    UnloadTexture(earthIcon);
+    UnloadTexture(metalIcon);
+    UnloadTexture(waterIcon);
+}
 
 void Interaction::InitialGrid(int cols, int rows) {
     gridCols = cols;
@@ -154,12 +169,45 @@ void Interaction::DrawSingleFurniture(const GridFurniture& f){
     renderRec.x += origin.x;
     renderRec.y += origin.y;
 
-    DrawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
+    //drawRectanglePro(renderRec, origin, f.item.rotationAngle, boxColor);
     DrawRectangleLinesEx(f.item.hitbox, 2.0f, WHITE);
     DrawText(f.name.c_str(), f.item.object.x + 5, f.item.object.y + 5, std::max(10.0f, gridPixel * 0.2f), WHITE);
 
 	//draw the texture of the furniture
-    DrawTexturePro(f.texture, { 0, 0, (float)f.texture.width, (float)f.texture.height }, f.item.object, { 0, 0 }, 0.0f, WHITE);
+    DrawTexturePro(f.texture, { 0, 0, (float)f.texture.width, (float)f.texture.height }, renderRec, origin, f.item.rotationAngle, WHITE);
+
+    Texture2D icon{};
+
+    switch (f.item.element) {
+    case FengShuiElement::Wood:  icon = woodIcon; break;
+    case FengShuiElement::Fire:  icon = fireIcon; break;
+    case FengShuiElement::Earth: icon = earthIcon; break;
+    case FengShuiElement::Metal: icon = metalIcon; break;
+    case FengShuiElement::Water: icon = waterIcon; break;
+    default: break;
+    }
+
+    // Draw Feng Shui element icon
+    if (IsTextureValid(icon) && !(draggedIndex != -1 && &f == &furnitures[draggedIndex])) {
+
+        float iconSize = 15.0f;
+        float gap = -11.0f;
+
+        Vector2 gridCenter = {startX + (f.col + f.spanCols / 2.0f) * gridPixel, startY + (f.row + f.spanRows / 2.0f) * gridPixel};
+        Vector2 iconOffset = { (f.spanCols * gridPixel) / 2.0f + iconSize / 2.0f + gap,-((f.spanRows * gridPixel) / 2.0f + iconSize / 2.0f + gap) };
+        float angle = f.item.rotationAngle * DEG2RAD;
+        Vector2 rotatedOffset = { iconOffset.x * cosf(angle) - iconOffset.y * sinf(angle), iconOffset.x * sinf(angle) + iconOffset.y * cosf(angle) };
+        Vector2 iconPosition = { gridCenter.x + rotatedOffset.x, gridCenter.y + rotatedOffset.y };
+        Rectangle iconRec = { iconPosition.x, iconPosition.y, iconSize, iconSize };
+
+       // Make the icon visible while dragging, keeping it aligned with the furniture
+        //if (draggedIndex >= 0 && &f == &furnitures[draggedIndex]) {gridCenter = {startX + ((f.item.object.x - startX) / gridPixel + f.spanCols / 2.0f) * gridPixel,startY + ((f.item.object.y - startY) / gridPixel + f.spanRows / 2.0f) * gridPixel};        
+        
+        DrawTexturePro(icon,{ 0, 0, (float)icon.width, (float)icon.height },iconRec,{ iconSize / 2.0f, iconSize / 2.0f }, f.item.rotationAngle, WHITE);
+    }
+   
+
+
 }
 void Interaction::DrawDraggedFurniture() {
     if (draggedIndex != -1 && furnitures[draggedIndex].inRoom) {

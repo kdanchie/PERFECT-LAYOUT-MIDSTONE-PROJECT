@@ -5,10 +5,20 @@
   <object id="19" gid="9" x="256" y="192" width="64" height="64">
    <properties>
     <property name="Attribute" type="int" propertytype="Attribute" value="1"/>
+    <property name="Height" type="float" value="2"/>
+    <property name="Width" type="float" value="2"/>
    </properties>
   </object>
-  <object id="20" gid="12" x="192" y="512" width="64" height="64"/>
-  <object id="21" gid="1" x="0" y="64" width="64" height="64"/>
+  <object id="20" gid="12" x="192" y="512" width="64" height="64">
+   <properties>
+    <property name="Attribute" type="int" propertytype="Attribute" value="3"/>
+   </properties>
+  </object>
+  <object id="21" gid="1" x="0" y="64" width="64" height="64">
+   <properties>
+    <property name="Attribute" type="int" propertytype="Attribute" value="2"/>
+   </properties>
+  </object>
   <object id="22" gid="8" x="704" y="64" width="64" height="64">
    <properties>
     <property name="Attribute" type="int" propertytype="Attribute" value="4"/>
